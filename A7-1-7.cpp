@@ -7,23 +7,23 @@
 #include <vector>
 
 
-typedef std::int32_t* ptr;
-typedef std::int32_t *pointer, value;
+typedef std::int32_t* ptr;             // Compliant
+typedef std::int32_t *pointer, value;  // Non-compliant
 
-// Compliant
-// Non-compliant
+
+
 
 
 void Fn1() noexcept
 {
-    std::int32_t x = 0;
-    std::int32_t y = 7, *p1 = nullptr;
-    std::int32_t const *p2, z = 1;
+    std::int32_t x = 0;                // Compliant
+    std::int32_t y = 7, *p1 = nullptr; // Non-compliant
+    std::int32_t const *p2, z = 1;     // Non-compliant
 }
 
-// Compliant
-// Non-compliant
-// Non-compliant
+
+
+
 
 
 void Fn2()
