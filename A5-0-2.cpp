@@ -15,90 +15,90 @@ extern std::int32_t Fn2();
 extern bool Fn3();
 void F() noexcept(false)
 {
-std::int32_t* ptr = nullptr;
+    std::int32_t* ptr = nullptr;
 
 
-while ((ptr = Fn()) != nullptr)
-{
+    while ((ptr = Fn()) != nullptr)
+    {
 // Code
-}
+    }
 
 // Compliant
 
 
 // The following is a cumbersome but compliant example
-do
-{
-std::int32_t* ptr = Fn();
+    do
+    {
+        std::int32_t* ptr = Fn();
 
 
-if (nullptr == ptr)
-{
-break;
-}
+        if (nullptr == ptr)
+        {
+            break;
+        }
 
 
 // Code
-} while (true);
+    } while (true);
 
 // Compliant
 
 
-std::unique_ptr<std::int32_t> uptr;
-if (!uptr) // Compliant - std::unique_ptr defines an explicit conversion to
+    std::unique_ptr<std::int32_t> uptr;
+    if (!uptr) // Compliant - std::unique_ptr defines an explicit conversion to
 // type bool.
-{
+    {
 // Code
-}
+    }
 
 
-while (std::int32_t length = Fn2())
-{
+    while (std::int32_t length = Fn2())
+    {
 // Code
-}
+    }
 
 // Compliant by exception
 
 
-while (bool flag = Fn3())
-{
+    while (bool flag = Fn3())
+    {
 // Code
-}
+    }
 
 // Compliant
 
 
-if (std::int32_t* ptr = Fn())
-; // Compliant by exception
+    if (std::int32_t* ptr = Fn())
+        ; // Compliant by exception
 
 
-if (std::int32_t length = Fn2())
-; // Compliant by exception
+    if (std::int32_t length = Fn2())
+        ; // Compliant by exception
 
 
-if (bool flag = Fn3())
-; // Compliant
+    if (bool flag = Fn3())
+        ; // Compliant
 
 
 
 
-std::uint8_t u = 8;
+    std::uint8_t u = 8;
 
 
-if (u)
-; // Non-compliant
+    if (u)
+        ; // Non-compliant
 
 
-bool boolean1 = false;
-bool boolean2 = true;
+    bool boolean1 = false;
+    bool boolean2 = true;
 
 
-if (u && (boolean1 <= boolean2))
-; // Non-compliant
+    if (u && (boolean1 <= boolean2))
+        ; // Non-compliant
 
 
-for (std::int32_t x = 10; x; --x)
-; // Non-compliant
+    for (std::int32_t x = 10; x; --x)
+        ; // Non-compliant
 
 
 }

@@ -8,45 +8,45 @@
 extern std::int32_t Fn(); // Prototype of external third-party library function
 void F1() noexcept(false)
 {
-try
-{
-std::int32_t ret = Fn();
+    try
+    {
+        std::int32_t ret = Fn();
 // ...
-}
+    }
 
 
 // ...
-catch (...) // Compliant
-{
+    catch (...) // Compliant
+    {
 // Handle all unexpected exceptions from fn() function
-}
+    }
 }
 void F2() noexcept(false)
 {
-std::int32_t ret =
-Fn(); // Non-compliant - can not be sure whether fn() throws or not
+    std::int32_t ret =
+        Fn(); // Non-compliant - can not be sure whether fn() throws or not
 
 
-if (ret < 10)
-{
-throw std::underflow_error("Error");
-}
+    if (ret < 10)
+    {
+        throw std::underflow_error("Error");
+    }
 
 
-else if (ret < 20)
-{
+    else if (ret < 20)
+    {
 // ...
-}
-else if (ret < 30)
-{
-throw std::overflow_error("Error");
-}
+    }
+    else if (ret < 30)
+    {
+        throw std::overflow_error("Error");
+    }
 
 
-else
-{
-throw std::range_error("Error");
-}
+    else
+    {
+        throw std::range_error("Error");
+    }
 }
 void F3() noexcept(false)
 
@@ -55,116 +55,116 @@ void F3() noexcept(false)
 
 
 {
-try
-{
-F2();
+    try
+    {
+        F2();
 
 
-}
+    }
 
 
-catch (std::exception& e)
+    catch (std::exception& e)
 
 
-{
+    {
 // Nothing to do
-throw;
+        throw;
 
 
 // Non-compliant - caught exception is too
 // general, no information which error occured
 
-}
+    }
 }
 void F4() noexcept(false)
 {
-try
-{
-F3();
-}
+    try
+    {
+        F3();
+    }
 
 
-catch (...) // Non-compliant - no information about the exception
-{
+    catch (...) // Non-compliant - no information about the exception
+    {
 // Nothing to do
-throw;
-}
+        throw;
+    }
 }
 class ExecutionManager
 {
 public:
-ExecutionManager() = default;
-void Execute() noexcept(false)
-{
-try
-{
-F3();
-}
+    ExecutionManager() = default;
+    void Execute() noexcept(false)
+    {
+        try
+        {
+            F3();
+        }
 
 
 // ...
-catch (std::exception& e) // Compliant
-{
+        catch (std::exception& e) // Compliant
+        {
 // Handle all expected exceptions
-}
-catch (...) // Compliant
-{
+        }
+        catch (...) // Compliant
+        {
 // Handle all unexpected exceptions
-}
-}
+        }
+    }
 };
 void ThreadMain() noexcept
 {
-try
+    try
 
 
 
-{
+    {
 
 
-F3();
+        F3();
 
 
-}
+    }
 
 
 // ...
-catch (std::exception& e) // Compliant
-{
+    catch (std::exception& e) // Compliant
+    {
 // Handle all expected exceptions
-}
-catch (...) // Compliant
-{
+    }
+    catch (...) // Compliant
+    {
 // Handle all unexpected exceptions
-}
+    }
 
 
 }
 int main(int, char**)
 {
-try
-{
-ExecutionManager execManager;
-execManager.Execute();
+    try
+    {
+        ExecutionManager execManager;
+        execManager.Execute();
 // ...
-std::thread t(&ThreadMain);
+        std::thread t(&ThreadMain);
 // ...
-F4();
-}
+        F4();
+    }
 
 
 // ...
-catch (std::exception& e) // Compliant
-{
+    catch (std::exception& e) // Compliant
+    {
 // Handle all expected exceptions
-}
-catch (...) // Compliant
-{
+    }
+    catch (...) // Compliant
+    {
 // Handle all unexpected exceptions
-}
+    }
 
 
-return 0;
+    return 0;
 
 
 }

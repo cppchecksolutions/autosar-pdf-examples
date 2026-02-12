@@ -8,9 +8,8 @@
 class A
 {
 public:
-A() : x(0), y(0.0F), str() // Non-compliant
-{
-}
+    A() : x(0), y(0.0F), str() // Non-compliant
+    {}
 // ...
 
 
@@ -18,9 +17,9 @@ private:
 
 
 
-std::int32_t x;
-float y;
-std::string str;
+    std::int32_t x;
+    float y;
+    std::string str;
 
 
 };
@@ -31,9 +30,9 @@ public:
 
 
 private:
-std::int32_t x = 0;
-float y = 0.0F;
-std::string str = "";
+    std::int32_t x = 0;
+    float y = 0.0F;
+    std::string str = "";
 
 
 // Compliant
@@ -44,25 +43,23 @@ std::string str = "";
 class C
 {
 public:
-C() : C(0, 0.0F, decltype(str)()) // Compliant
-{
-}
-C(std::int32_t i, float f, std::string s) : x(i), y(f), str(s)
-{
-}
+    C() : C(0, 0.0F, decltype(str)()) // Compliant
+    {}
+    C(std::int32_t i, float f, std::string s) : x(i), y(f), str(s)
+    {}
 // ...
 
 // Compliant
 
 
 private:
-std::int32_t x =
-0;
+    std::int32_t x =
+        0;
 // Non-compliant - there’s a constructor that initializes C
 // class with user input
-float y = 0.0F; // Non-compliant - there’s a constructor that initializes C
+    float y = 0.0F; // Non-compliant - there’s a constructor that initializes C
 // class with user input
-std::string str = ""; // Non-compliant - there’s a constructor that
+    std::string str = ""; // Non-compliant - there’s a constructor that
 // initializes C class with user input
 
 

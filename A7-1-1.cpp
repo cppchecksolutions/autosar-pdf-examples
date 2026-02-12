@@ -7,10 +7,10 @@
 #include <limits>
 void Fn()
 {
-const std::int16_t x1 = 5;
+    const std::int16_t x1 = 5;
 // Compliant
-constexpr std::int16_t x2 = 5; // Compliant
-std::int16_t x3 =
-5; // Non-compliant - x3 is not modified but not declared as
+    constexpr std::int16_t x2 = 5; // Compliant
+    std::int16_t x3 =
+        5; // Non-compliant - x3 is not modified but not declared as
 // constant (const or constexpr)
 }

@@ -17,31 +17,31 @@
 class A
 {
 public:
-explicit A(std::vector<std::string> &&v);
+    explicit A(std::vector<std::string> &&v);
 };
 
 
 class B
 {
 public:
-explicit B(const std::vector<std::string> &v);
+    explicit B(const std::vector<std::string> &v);
 };
 
 
 template<typename T, typename ... Args>
 T make(Args && ... args)
 {
-return T{std::forward<Args>(args) ...}; // Compliant, forwarding args
+    return T{std::forward<Args>(args) ...}; // Compliant, forwarding args
 }
 
 
 int main()
 {
-make<A>(std::vector<std::string>{ });
+    make<A>(std::vector<std::string>{});
 
 
-std::vector<std::string> v;
-make<B>(v);
+    std::vector<std::string> v;
+    make<B>(v);
 
 
 }

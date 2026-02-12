@@ -14,54 +14,51 @@
 class A // Abstract base class
 {
 public:
-A() = default;
-A(A const&) = default; // Non-compliant
-A(A&&) = default;
+    A() = default;
+    A(A const&) = default; // Non-compliant
+    A(A&&) = default;
 // Non-compliant
-virtual ~A() = 0;
-A& operator=(A const&) = default; // Non-compliant
-A& operator=(A&&) = default;
+    virtual ~A() = 0;
+    A& operator=(A const&) = default; // Non-compliant
+    A& operator=(A&&) = default;
 // Non-compliant
 };
 class B : public A
-{
-};
+{};
 class C // Abstract base class
 {
 public:
-C() = default;
-virtual ~C() = 0;
+    C() = default;
+    virtual ~C() = 0;
 
 
 protected:
-C(C const&) = default;
-C(C&&) = default;
-C& operator=(C const&) = default;
-C& operator=(C&&) = default;
+    C(C const&) = default;
+    C(C&&) = default;
+    C& operator=(C const&) = default;
+    C& operator=(C&&) = default;
 };
 class D : public C
-{
-};
+{};
 class E // Abstract base class
 {
 public:
-E() = default;
-virtual ~E() = 0;
-E(E const&) = delete;
-E(E&&) = delete;
-E& operator=(E const&) = delete;
-E& operator=(E&&) = delete;
+    E() = default;
+    virtual ~E() = 0;
+    E(E const&) = delete;
+    E(E&&) = delete;
+    E& operator=(E const&) = delete;
+    E& operator=(E&&) = delete;
 };
 class F : public E
-{
-};
+{};
 class G // Non-abstract base class
 {
 public:
-G() = default;
-virtual ~G() = default;
-G(G const&) = default;
-G(G&&) = default;
+    G() = default;
+    virtual ~G() = default;
+    G(G const&) = default;
+    G(G&&) = default;
 
 
 // Compliant
@@ -80,61 +77,60 @@ G(G&&) = default;
 
 
 
-G& operator=(G const&) = default;
-G& operator=(G&&) = default;
+    G& operator=(G const&) = default;
+    G& operator=(G&&) = default;
 
 // Non-compliant
 // Non-compliant
 
 };
 class H : public G
-{
-};
+{};
 void Fn1() noexcept
 {
-B obj1;
-B obj2;
-A* ptr1 = &obj1;
-A* ptr2 = &obj2;
+    B obj1;
+    B obj2;
+    A* ptr1 = &obj1;
+    A* ptr2 = &obj2;
 // Partial assignment only
-*ptr1 = *ptr2;
-*ptr1 = std::move(*ptr2); // Partial move only
-D obj3;
-D obj4;
-C* ptr3 = &obj3;
-C* ptr4 = &obj4;
+    *ptr1 = *ptr2;
+    *ptr1 = std::move(*ptr2); // Partial move only
+    D obj3;
+    D obj4;
+    C* ptr3 = &obj3;
+    C* ptr4 = &obj4;
 //*ptr3 = *ptr4; // Compilation error - copy assignment operator of class C
 // is protected
 //*ptr3 = std::move(*ptr4); // Compilation error - move assignment operator
 // of class C is protected
-F obj5;
-F obj6;
-E* ptr5 = &obj5;
-E* ptr6 = &obj6;
+    F obj5;
+    F obj6;
+    E* ptr5 = &obj5;
+    E* ptr6 = &obj6;
 //*ptr5 = *ptr6; // Compilation error - use of deleted copy assignment
 // operator
 //*ptr5 = std::move(*ptr6); // Compilation error - use of deleted move
 // assignment operator
-H obj7;
-H obj8;
-G* ptr7 = &obj7;
-G* ptr8 = &obj8;
+    H obj7;
+    H obj8;
+    G* ptr7 = &obj7;
+    G* ptr8 = &obj8;
 // Partial assignment only
-*ptr7 = *ptr8;
-*ptr7 = std::move(*ptr8); // Partial move only
+    *ptr7 = *ptr8;
+    *ptr7 = std::move(*ptr8); // Partial move only
 }
 class I // Non-abstract base class
 {
 public:
-I() = default;
-~I() = default;
+    I() = default;
+    ~I() = default;
 
 
 protected:
-I(I const&) = default;
-I(I&&) = default;
-I& operator=(I const&) = default;
-I& operator=(I&&) = default;
+    I(I const&) = default;
+    I(I&&) = default;
+    I& operator=(I const&) = default;
+    I& operator=(I&&) = default;
 
 // Compliant
 // Compliant
@@ -148,36 +144,36 @@ class J : public I
 
 
 public:
-J() = default;
-~J() = default;
-J(J const&) = default;
-J(J&&) = default;
-J& operator=(J const&) = default;
-J& operator=(J&&) = default;
+    J() = default;
+    ~J() = default;
+    J(J const&) = default;
+    J(J&&) = default;
+    J& operator=(J const&) = default;
+    J& operator=(J&&) = default;
 
 
 };
 void Fn2() noexcept
 {
-std::vector<I> v1;
+    std::vector<I> v1;
 // v1.push_back(J{}); // Compilation-error on calling a deleted move
 // constructor of I class, slicing does not occur
 // v1.push_back(I{}); // Compilation-error on calling a deleted move
 // constructor of I class
 
 
-std::vector<J> v2;
-v2.push_back(J{});
+    std::vector<J> v2;
+    v2.push_back(J{});
 
 
 // No compilation error
 
 
-std::vector<std::unique_ptr<I>> v3;
-v3.push_back(std::unique_ptr<I>{});
-v3.push_back(std::make_unique<I>());
-v3.push_back(std::make_unique<J>());
-v3.emplace_back();
+    std::vector<std::unique_ptr<I>> v3;
+    v3.push_back(std::unique_ptr<I>{});
+    v3.push_back(std::make_unique<I>());
+    v3.push_back(std::make_unique<J>());
+    v3.emplace_back();
 
 
 // No compilation error

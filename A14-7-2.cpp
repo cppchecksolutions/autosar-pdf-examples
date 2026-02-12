@@ -14,7 +14,7 @@
 
 struct A
 {
-std::uint8_t x;
+    std::uint8_t x;
 };
 
 
@@ -24,14 +24,14 @@ namespace std {
 //compliant, case (2)
 //template specialization for the user-defined type
 //in the same file as the type declaration
-template <>
-struct hash<A>
-{
-size_t operator()(const A& a) const noexcept
-{
-return std::hash<decltype(a.x)>()(a.x);
-}
-};
+    template<>
+    struct hash<A>
+    {
+        size_t operator()(const A& a) const noexcept
+        {
+            return std::hash<decltype(a.x)>()(a.x);
+        }
+    };
 
 
 }
@@ -44,12 +44,12 @@ return std::hash<decltype(a.x)>()(a.x);
 #include <cstdint>
 
 
-template <typename T>
+template<typename T>
 struct is_serializable : std::false_type {};
 
 
 //compliant, case (1)
-template <>
+template<>
 struct is_serializable<std::uint8_t> : std::true_type {};
 
 
@@ -65,20 +65,20 @@ struct is_serializable<std::uint8_t> : std::true_type {};
 //non-compliant, not declared
 //in the same file as
 //is_serializable class
-template <>
+template<>
 struct is_serializable<std::uint16_t> : std::true_type {};
 
 
-template <typename T, typename = std::enable_if<is_serializable<T>::value>>
+template<typename T, typename = std::enable_if<is_serializable<T>::value>>
 std::vector<std::uint8_t> serialize(const T& t)
 {
 //only a basic stub
-return std::vector<std::uint8_t>{t};
+    return std::vector<std::uint8_t>{t};
 }
 
 
 #include <string>
 int main()
 {
-serialize(std::uint8_t{3});
+    serialize(std::uint8_t{3});
 }

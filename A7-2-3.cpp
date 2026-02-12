@@ -8,9 +8,9 @@
 
 enum E1 : std::int32_t
 {
-E10,
-E11,
-E12
+    E10,
+    E11,
+    E12
 };
 
 // Non-compliant
@@ -18,9 +18,9 @@ E12
 
 enum class E2 : std::int32_t
 {
-E20,
-E21,
-E22
+    E20,
+    E21,
+    E22
 };
 
 // Compliant
@@ -38,16 +38,15 @@ static std::int32_t e20 = 5;
 
 
 extern void F1(std::int32_t number)
-{
-}
+{}
 
 
 void F2()
 {
-F1(0);
+    F1(0);
 
 
-F1(E11);
+    F1(E11);
 
 
 // Implicit conversion from enum to std::int32_t type
@@ -59,8 +58,8 @@ F1(E11);
 // Implicit conversion not possible, compilation error
 
 
-F1(static_cast<std::int32_t>(
-E2::E21)); // Only explicit conversion allows to
+    F1(static_cast<std::int32_t>(
+           E2::E21)); // Only explicit conversion allows to
 // pass E2_1 value to f1() function
 
 

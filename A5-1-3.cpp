@@ -6,11 +6,13 @@
 #include <cstdint>
 void Fn()
 {
-std::int32_t i = 0;
-std::int32_t j = 0;
-auto lambda1 = [&i, &j] { ++i, ++j; }; // Non-compliant
-auto lambda2 = [&i, &j]() {
-++i;
-++j;
-}; // Compliant
+    std::int32_t i = 0;
+    std::int32_t j = 0;
+    auto lambda1 = [&i, &j] {
+        ++i, ++j;
+    };                                 // Non-compliant
+    auto lambda2 = [&i, &j]() {
+        ++i;
+        ++j;
+    }; // Compliant
 }

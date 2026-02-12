@@ -13,15 +13,15 @@
 // As an example of what can go wrong, consider
 void F1(std::uint8_t (&arr)[10], std::uint8_t idx) noexcept(false)
 {
-std::uint16_t x = arr[idx] + idx++;
+    std::uint16_t x = arr[idx] + idx++;
 }
 // This will give different results depending on whether arr[idx] is evaluated
 // before idx++ or vice versa. The problem could be avoided by putting the
 // increment operation in a separate statement. For example:
 void F2(std::uint8_t (&arr)[10], std::uint8_t idx) noexcept(false)
 {
-std::uint8_t x = arr[idx] + idx;
-idx++;
+    std::uint8_t x = arr[idx] + idx;
+    idx++;
 }
 
 
@@ -30,8 +30,8 @@ idx++;
 extern std::uint8_t Func(std::uint8_t x, std::uint8_t y);
 void F3() noexcept(false)
 {
-std::uint8_t i = 0;
-std::uint8_t x = Func(i++, i);
+    std::uint8_t i = 0;
+    std::uint8_t x = Func(i++, i);
 }
 // This will give different results depending on which of the functions two
 // parameters is evaluated first.
@@ -48,11 +48,11 @@ std::uint8_t x = Func(i++, i);
 // evaluated.
 struct S
 {
-void TaskStartFn(S* obj) noexcept(false);
+    void TaskStartFn(S* obj) noexcept(false);
 };
 void F4(S* p) noexcept(false)
 {
-p->TaskStartFn(p++);
+    p->TaskStartFn(p++);
 }
 
 
@@ -65,26 +65,26 @@ extern std::uint16_t G(std::uint8_t) noexcept(false);
 extern std::uint16_t Z(std::uint8_t) noexcept(false);
 void F5(std::uint8_t a) noexcept(false)
 {
-std::uint16_t x = G(a) + Z(a);
+    std::uint16_t x = G(a) + Z(a);
 }
 // could be written as
 void F6(std::uint8_t a) noexcept(false)
 {
-std::uint16_t x = G(a);
-x += Z(a);
+    std::uint16_t x = G(a);
+    x += Z(a);
 }
 // As an example of what can go wrong, consider an expression to take two values
 // off a stack, subtract the second from the first, and push the result back on
 // the stack:
 std::int32_t Pop(std::stack<std::int32_t>& s)
 {
-std::int32_t ret = s.top();
-s.pop();
-return ret;
+    std::int32_t ret = s.top();
+    s.pop();
+    return ret;
 }
 void F7(std::stack<std::int32_t>& s)
 {
-s.push(Pop(s) - Pop(s));
+    s.push(Pop(s) - Pop(s));
 }
 // This will give different results depending on which of the pop() function
 // calls is evaluated first (because pop() has side effects).
@@ -102,8 +102,8 @@ s.push(Pop(s) - Pop(s));
 // following is not recommended:
 void F8(std::int32_t& x) noexcept(false)
 {
-std::int32_t y = 4;
-x = y = y++; // It is undefined whether the final value of y is 4 or 5
+    std::int32_t y = 4;
+    x = y = y++; // It is undefined whether the final value of y is 4 or 5
 }
 // 6) Accessing a volatile
 // The volatile type qualifier is provided in C++ to denote objects whose value
@@ -118,9 +118,9 @@ x = y = y++; // It is undefined whether the final value of y is 4 or 5
 // such as the following:
 void F9(std::uint16_t& x) noexcept(false)
 {
-volatile std::uint16_t v;
+    volatile std::uint16_t v;
 // ...
-x = v;
+    x = v;
 }
 
 
@@ -133,7 +133,7 @@ x = v;
 // ...
 void F10(std::uint32_t& i, std::uint32_t j)
 {
-std::uint32_t z = MAX(i++, j);
+    std::uint32_t z = MAX(i++, j);
 }
 // The definition evaluates the first parameter twice if a > b but only once if
 // a = b. The macro invocation may thus increment i either once or twice,

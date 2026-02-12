@@ -8,18 +8,18 @@
 #include <memory>
 
 
-template <template <typename> class T, typename U>
+template<template<typename> class T, typename U>
 struct Base
 {
-T<U> sp;
+    T<U> sp;
 };
 
 
-template <typename T>
+template<typename T>
 using Shared = Base<std::shared_ptr, T>;
 
 
-template <typename T>
+template<typename T>
 using Weak = Base<std::weak_ptr, T>;
 
 
@@ -38,10 +38,10 @@ struct WBarSFoo : public Weak<SFooWBar> {};
 
 int main()
 {
-std::shared_ptr<SFooSBar> f = std::make_shared<SFooSBar>();
-std::shared_ptr<SBarSFoo> b = std::make_shared<SBarSFoo>();
-f->sp = b;
-b->sp = f;
+    std::shared_ptr<SFooSBar> f = std::make_shared<SFooSBar>();
+    std::shared_ptr<SBarSFoo> b = std::make_shared<SBarSFoo>();
+    f->sp = b;
+    b->sp = f;
 //non-compliant, both f and b have ref_count() == 2
 //destructors of f and b reduce ref_count() to 1,
 //destructors of underlying objects are never called,
@@ -49,24 +49,24 @@ b->sp = f;
 //and memory is leaked
 
 
-std::shared_ptr<A> a = std::make_shared<A>();
+    std::shared_ptr<A> a = std::make_shared<A>();
 
 
 
-a->sp = a;
+    a->sp = a;
 //non-compliant, object ’a’ destructor does not call
 //underlying memory destructor
 
 
-std::shared_ptr<SFooWBar> f2 = std::make_shared<SFooWBar>();
-std::shared_ptr<WBarSFoo> b2 = std::make_shared<WBarSFoo>();
-f2->sp = b2;
-b2->sp = f2;
+    std::shared_ptr<SFooWBar> f2 = std::make_shared<SFooWBar>();
+    std::shared_ptr<WBarSFoo> b2 = std::make_shared<WBarSFoo>();
+    f2->sp = b2;
+    b2->sp = f2;
 //compliant, b2->sp holds weak_ptr to f2, so f2 destructor
 //is able to properly destroy underlying object
 
 
-return 0;
+    return 0;
 
 
 }

@@ -14,21 +14,21 @@
 class A
 {
 public:
-void do_stuff();
+    void do_stuff();
 };
 
 
 // Non-Compliant: passing object as smart pointer
 void foo(std::shared_ptr<A> a)
 {
-if (a)
-{
-a->do_stuff();
-}
-else
-{
+    if (a)
+    {
+        a->do_stuff();
+    }
+    else
+    {
 // ...
-}
+    }
 }
 
 
@@ -39,28 +39,28 @@ else
 // Compliant: passing as raw pointer instead
 void bar(A *a)
 {
-if (a != nullptr)
-{
-a->do_stuff();
-}
-else
-{
+    if (a != nullptr)
+    {
+        a->do_stuff();
+    }
+    else
+    {
 // ...
-}
+    }
 }
 
 
 class B
 {
 public:
-void add_a(std::shared_ptr<A> a)
-{
-m_v.push_back(a);
-}
+    void add_a(std::shared_ptr<A> a)
+    {
+        m_v.push_back(a);
+    }
 
 
 private:
-std::vector<std::shared_ptr<A>> m_v;
+    std::vector<std::shared_ptr<A>> m_v;
 
 
 };
@@ -69,5 +69,5 @@ std::vector<std::shared_ptr<A>> m_v;
 // Compliant: storing the shared pointer (affecting lifetime)
 void bar(B &b, std::shared_ptr<A> a)
 {
-b.add_a(a);
+    b.add_a(a);
 }

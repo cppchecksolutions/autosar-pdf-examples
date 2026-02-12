@@ -6,19 +6,19 @@
 #include <cstdint>
 constexpr bool Fn1(std::int32_t x)
 {
-return (x > 0); // Compliant
+    return (x > 0); // Compliant
 }
 std::int32_t Fn2(std::int32_t x)
 {
-std::int32_t i = (x >= 0 ? x : 0); // Compliant
+    std::int32_t i = (x >= 0 ? x : 0); // Compliant
 
 
-std::int32_t j =
-x + (i == 0 ? (x >= 0 ? x : -x) : i);
+    std::int32_t j =
+        x + (i == 0 ? (x >= 0 ? x : -x) : i);
 
 
-return (
-i > 0
+    return (
+        i > 0
 ? (j > 0 ? i + j : i)
 : (j > 0 ? j : 0)); // Non-compliant - nested conditional operator
 

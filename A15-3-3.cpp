@@ -17,36 +17,36 @@ int MainGood(int, char**)
 
 
 
-try
-{
+    try
+    {
 
 
 // program code
-}
-catch (std::runtime_error& e)
-{
+    }
+    catch (std::runtime_error& e)
+    {
 // Handle runtime errors
-}
-catch (std::logic_error& e)
-{
+    }
+    catch (std::logic_error& e)
+    {
 // Handle logic errors
-}
-catch (ExtLibraryBaseException &e)
-{
+    }
+    catch (ExtLibraryBaseException &e)
+    {
 // Handle all expected exceptions
 // from an external library
-}
-catch (std::exception& e)
-{
+    }
+    catch (std::exception& e)
+    {
 // Handle all expected exceptions
-}
-catch (...)
-{
+    }
+    catch (...)
+    {
 // Handle all unexpected exceptions
-}
+    }
 
 
-return 0;
+    return 0;
 }
 int MainBad(int, char**)
 
@@ -55,25 +55,25 @@ int MainBad(int, char**)
 // nor external libraries exceptions are caught
 
 {
-try
-{
+    try
+    {
 // program code
-}
-catch (std::runtime_error& e)
-{
+    }
+    catch (std::runtime_error& e)
+    {
 // Handle runtime errors
-}
-catch (std::logic_error& e)
-{
+    }
+    catch (std::logic_error& e)
+    {
 // Handle logic errors
-}
-catch (std::exception& e)
-{
+    }
+    catch (std::exception& e)
+    {
 // Handle all expected exceptions
-}
+    }
 
 
-return 0;
+    return 0;
 }
 void ThreadMainGood()
 
@@ -84,27 +84,27 @@ void ThreadMainGood()
 
 
 {
-try
-{
+    try
+    {
 
 
 // thread code
 
 
-}
-catch (ExtLibraryBaseException &e)
-{
+    }
+    catch (ExtLibraryBaseException &e)
+    {
 // Handle all expected exceptions
 // from an external library
-}
-catch (std::exception& e)
-{
+    }
+    catch (std::exception& e)
+    {
 // Handle all expected exception
-}
-catch (...)
-{
+    }
+    catch (...)
+    {
 // Handle all unexpected exception
-}
+    }
 
 
 }
@@ -117,16 +117,16 @@ void ThreadMainBad()
 // nor external libraries exceptions are caught
 
 {
-try
-{
+    try
+    {
 
 
 // thread code
-}
-catch (std::exception& e)
-{
+    }
+    catch (std::exception& e)
+    {
 // Handle all expected exceptions
-}
+    }
 
 
 // Uncaught unexpected exception will cause an immediate program termination

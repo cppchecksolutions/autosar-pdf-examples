@@ -7,43 +7,41 @@
 class A
 {
 public:
-explicit A(std::int32_t number) : x(number) {} // Compliant
-A(A const&) = default;
-A(A&&) = default;
-A& operator=(A const&) = default;
-A& operator=(A&&) = default;
+    explicit A(std::int32_t number) : x(number) {} // Compliant
+    A(A const&) = default;
+    A(A&&) = default;
+    A& operator=(A const&) = default;
+    A& operator=(A&&) = default;
 
 
 private:
-std::int32_t x;
+    std::int32_t x;
 };
 class B
 {
 public:
-B(std::int32_t number) : x(number) {}
-B(B const&) = default;
-B(B&&) = default;
-B& operator=(B const&) = default;
-B& operator=(B&&) = default;
+    B(std::int32_t number) : x(number) {}
+    B(B const&) = default;
+    B(B&&) = default;
+    B& operator=(B const&) = default;
+    B& operator=(B&&) = default;
 
 // Non-compliant
 
 
 private:
-std::int32_t x;
+    std::int32_t x;
 };
 void F1(A a) noexcept
-{
-}
+{}
 void F2(B b) noexcept
-{
-}
+{}
 void F3() noexcept
 {
-F1(A(10));
+    F1(A(10));
 // f1(10); // Compilation error - because of explicit constructor it is not
 // possible to implicitly convert integer
 // to type of class A
-F2(B(20));
-F2(20); // No compilation error - implicit conversion occurs
+    F2(B(20));
+    F2(20); // No compilation error - implicit conversion occurs
 }

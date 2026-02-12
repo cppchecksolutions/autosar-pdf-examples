@@ -7,25 +7,24 @@
 
 
 class A
-{
-};
+{};
 
 
 bool operator==(A const&, A const&) noexcept // Compliant
 {
-return true;
+    return true;
 }
 bool operator<(A const&, A const&) noexcept // Compliant
 {
-return false;
+    return false;
 }
 bool operator!=(A const& lhs, A const& rhs) noexcept // Compliant
 {
-return !(operator==(lhs, rhs));
+    return !(operator==(lhs, rhs));
 }
 std::int32_t operator>(A const&, A const&) noexcept // Non-compliant
 {
-return -1;
+    return -1;
 
 
 
@@ -34,9 +33,9 @@ return -1;
 }
 A operator>=(A const&, A const&) noexcept // Non-compliant
 {
-return A{};
+    return A{};
 }
 const A& operator<=(A const& lhs, A const& rhs) noexcept // Non-compliant
 {
-return lhs;
+    return lhs;
 }

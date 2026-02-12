@@ -11,10 +11,10 @@
 
 void f()
 {
-std::vector<int32_t> v{0, 1, 2, 3, 4, 5, 6, 7};
+    std::vector<int32_t> v{0, 1, 2, 3, 4, 5, 6, 7};
 
 
-auto it = std::find(v.begin(), v.end(), 5);
+    auto it = std::find(v.begin(), v.end(), 5);
 
 
 // *it is 5
@@ -22,11 +22,11 @@ auto it = std::find(v.begin(), v.end(), 5);
 
 // These calls may lead to a reallocation of the vector storage
 // and thus may invalidate the iterator it.
-v.push_back(8);
-v.push_back(9);
+    v.push_back(8);
+    v.push_back(9);
 
 
-*it = 42;
+    *it = 42;
 
 
 // Non-compliant
@@ -36,13 +36,13 @@ v.push_back(9);
 
 void g()
 {
-std::list<int32_t> l{0, 1, 2, 3, 4, 5, 6, 7};
+    std::list<int32_t> l{0, 1, 2, 3, 4, 5, 6, 7};
 
 
-auto it = std::find(l.begin(), l.end(), 5); // *it is 5
-l.remove(7);
-l.push_back(9);
-*it = 42; // Compliant - previous operations do not invalidate iterators
+    auto it = std::find(l.begin(), l.end(), 5); // *it is 5
+    l.remove(7);
+    l.push_back(9);
+    *it = 42; // Compliant - previous operations do not invalidate iterators
 // l is now {0, 1, 2, 3, 4, 42, 6, 9 }
 
 

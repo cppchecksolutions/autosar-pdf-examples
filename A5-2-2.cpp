@@ -7,20 +7,19 @@
 class C
 {
 public:
-explicit C(std::int32_t) {}
-virtual void Fn() noexcept {}
+    explicit C(std::int32_t) {}
+    virtual void Fn() noexcept {}
 };
 class D : public C
 {
 public:
-void Fn() noexcept override {}
+    void Fn() noexcept override {}
 };
 class E
-{
-};
+{};
 std::int32_t G() noexcept
 {
-return 7;
+    return 7;
 }
 
 
@@ -29,29 +28,29 @@ return 7;
 
 void F() noexcept(false)
 {
-C a1 = C{10};
+    C a1 = C{10};
 // Compliant
-C* a2 = (C*)(&a1); // Non-compliant
-const C a3(5);
-C* a4 = const_cast<C*>(&a3);
+    C* a2 = (C*)(&a1); // Non-compliant
+    const C a3(5);
+    C* a4 = const_cast<C*>(&a3);
 // Compliant - violates another rule
-E* d1 = reinterpret_cast<E*>(a4); // Compliant - violates another rule
-D* d2 = dynamic_cast<D*>(a2);
+    E* d1 = reinterpret_cast<E*>(a4); // Compliant - violates another rule
+    D* d2 = dynamic_cast<D*>(a2);
 // Compliant - violates another rule
-std::int16_t x1 = 20;
-std::int32_t x2 = static_cast<std::int32_t>(x1); // Compliant
-std::int32_t x3 = (std::int32_t)x1;
+    std::int16_t x1 = 20;
+    std::int32_t x2 = static_cast<std::int32_t>(x1); // Compliant
+    std::int32_t x3 = (std::int32_t)x1;
 // Non-compliant
-std::int32_t x4 = 10;
-float f1 = static_cast<float>(x4);
+    std::int32_t x4 = 10;
+    float f1 = static_cast<float>(x4);
 // Compliant
-float f2 = (float)x4;
+    float f2 = (float)x4;
 // Non-compliant
-std::int32_t x5 = static_cast<std::int32_t>(f1); // Compliant
-std::int32_t x6 = (std::int32_t)f1;
+    std::int32_t x5 = static_cast<std::int32_t>(f1); // Compliant
+    std::int32_t x6 = (std::int32_t)f1;
 // Non-compliant
-(void)G();
+    (void)G();
 // Non-compliant
-static_cast<void>(G());
+    static_cast<void>(G());
 // Compliant
 }

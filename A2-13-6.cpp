@@ -6,7 +6,7 @@
 #include <string>
 void F()
 {
-const std::string c = "\U0001f34c"; // Compliant
+    const std::string c = "\U0001f34c"; // Compliant
 }
 
 

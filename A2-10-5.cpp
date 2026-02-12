@@ -7,7 +7,7 @@
 // f1.cpp
 namespace n_s1
 {
-static std::int32_t globalvariable = 0;
+    static std::int32_t globalvariable = 0;
 }
 static std::int32_t filevariable = 5; // Compliant - identifier not reused
 static void Globalfunction();
@@ -20,11 +20,11 @@ static void Globalfunction();
 namespace n_s1
 {
 // static std::int32_t globalvariable = 0; // Non-compliant - identifier reused
-static std::int16_t modulevariable = 10; // Compliant - identifier not reused
+    static std::int16_t modulevariable = 10; // Compliant - identifier not reused
 }
 namespace n_s2
 {
-static std::int16_t modulevariable2 = 20;
+    static std::int16_t modulevariable2 = 20;
 }
 static void Globalfunction();
 // Non-compliant - identifier reused

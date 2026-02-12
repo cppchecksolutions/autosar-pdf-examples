@@ -6,40 +6,35 @@
 class A
 {
 public:
-~A() // Non-compliant
-{
-}
+    ~A() // Non-compliant
+    {}
 };
 class B : public A
-{
-};
+{};
 class C
 {
 public:
-virtual ~C() // Compliant
-{
-}
+    virtual ~C() // Compliant
+    {}
 };
 class D : public C
-{
-};
+{};
 class E
 {
 protected:
-~E(); // Compliant
+    ~E(); // Compliant
 };
 class F : public E
-{
-};
+{};
 void F1(A* obj1, C* obj2)
 {
 // ...
-delete obj1; // Only destructor of class A will be invoked
-delete obj2; // Both destructors of D and C will be invoked
+    delete obj1; // Only destructor of class A will be invoked
+    delete obj2; // Both destructors of D and C will be invoked
 }
 void F2()
 {
-A* a = new B;
-C* c = new D;
-F1(a, c);
+    A* a = new B;
+    C* c = new D;
+    F1(a, c);
 }

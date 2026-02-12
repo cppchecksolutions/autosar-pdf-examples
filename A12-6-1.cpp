@@ -8,42 +8,41 @@
 class A
 {
 public:
-A(std::int32_t n, std::string s) : number{n}, str{s} // Compliant
-{
-}
+    A(std::int32_t n, std::string s) : number{n}, str{s} // Compliant
+    {}
 // Implementation
 
 
 private:
-std::int32_t number;
-std::string str;
+    std::int32_t number;
+    std::string str;
 };
 class B
 {
 public:
-B(std::int32_t n, std::string s)
-{
-number = n;
-str = s;
-}
+    B(std::int32_t n, std::string s)
+    {
+        number = n;
+        str = s;
+    }
 // Implementation
 
 // Non-compliant - no member initializers
 
 
 private:
-std::int32_t number;
-std::string str;
+    std::int32_t number;
+    std::string str;
 };
 class C
 {
 public:
-C(std::int32_t n, std::string s) : number{n}, str{s} // Compliant
-{
-n += 1; // This does not violate the rule
-str.erase(str.begin(),
-str.begin() + 1); // This does not violate the rule
-}
+    C(std::int32_t n, std::string s) : number{n}, str{s} // Compliant
+    {
+        n += 1; // This does not violate the rule
+        str.erase(str.begin(),
+                  str.begin() + 1); // This does not violate the rule
+    }
 // Implementation
 
 
@@ -51,8 +50,8 @@ private:
 
 
 
-std::int32_t number;
-std::string str;
+    std::int32_t number;
+    std::string str;
 
 
 };

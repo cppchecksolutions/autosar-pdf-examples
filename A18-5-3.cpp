@@ -6,26 +6,26 @@
 #include <cstdint>
 void Fn1()
 {
-std::int32_t* array =
-new std::int32_t[10]; // new[] operator used to allocate the
+    std::int32_t* array =
+        new std::int32_t[10]; // new[] operator used to allocate the
 // memory for an array
 // ...
-delete[] array; // Non-compliant - delete[] operator supposed to be used
+    delete[] array; // Non-compliant - delete[] operator supposed to be used
 }
 void Fn2()
 {
-std::int32_t* object = new std::int32_t{0}; // new operator used to
+    std::int32_t* object = new std::int32_t{0}; // new operator used to
 // allocate the memory for an
 // integer type
 // ...
-delete object; // Non-compliant - delete operator supposed to be used
+    delete object; // Non-compliant - delete operator supposed to be used
 }
 void Fn3()
 {
-std::int32_t* object = new std::int32_t{0};
-std::int32_t* array = new std::int32_t[10];
+    std::int32_t* object = new std::int32_t{0};
+    std::int32_t* array = new std::int32_t[10];
 // ...
-delete[] array; // Compliant
-delete object;
+    delete[] array; // Compliant
+    delete object;
 // Compliant
 }

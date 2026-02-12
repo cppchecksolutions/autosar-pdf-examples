@@ -22,7 +22,7 @@ using fPointer2 = std::int32_t (*)(std::int32_t);
 // Non-compliant - compilation error
 
 
-template <typename T>
+template<typename T>
 using fPointer3 = std::int32_t (*)(T);
 
 // Compliant

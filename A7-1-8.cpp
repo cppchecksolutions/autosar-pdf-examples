@@ -16,10 +16,10 @@ std::int32_t typedef int2;
 class C
 {
 public:
-virtual inline void F1(); // Compliant
-inline virtual void F2(); // Compliant
-void virtual inline F3(); // Non-compliant
+    virtual inline void F1(); // Compliant
+    inline virtual void F2(); // Compliant
+    void virtual inline F3(); // Non-compliant
 private:
-std::int32_t mutable x; // Non-compliant
-mutable std::int32_t y; // Compliant
+    std::int32_t mutable x; // Non-compliant
+    mutable std::int32_t y; // Compliant
 };

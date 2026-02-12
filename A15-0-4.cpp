@@ -11,13 +11,13 @@ class InvalidArguments : public std::logic_error // Compliant - invalid
 // "unchecked" exception
 {
 public:
-using std::logic_error::logic_error;
+    using std::logic_error::logic_error;
 };
 class OutOfMemory : public std::bad_alloc // Compliant - insufficient memory
 // error is "unchecked" exception
 {
 public:
-using std::bad_alloc::bad_alloc;
+    using std::bad_alloc::bad_alloc;
 };
 
 
@@ -33,7 +33,7 @@ class DivisionByZero : public std::logic_error
 
 {
 public:
-using std::logic_error::logic_error;
+    using std::logic_error::logic_error;
 };
 class CommunicationError : public std::logic_error
 
@@ -44,16 +44,16 @@ class CommunicationError : public std::logic_error
 // exception but defined to be "unchecked"
 {
 public:
-using std::logic_error::logic_error;
+    using std::logic_error::logic_error;
 };
 double Division(std::int32_t a, std::int32_t b) noexcept(false)
 {
 // ...
-if (b == 0)
-{
-throw DivisionByZero(
-"Division by zero error"); // Unchecked exception thrown correctly
-}
+    if (b == 0)
+    {
+        throw DivisionByZero(
+                  "Division by zero error"); // Unchecked exception thrown correctly
+    }
 
 
 // ...
@@ -61,17 +61,17 @@ throw DivisionByZero(
 void Allocate(std::uint32_t bytes) noexcept(false)
 {
 // ...
-throw OutOfMemory(); // Unchecked exception thrown correctly
+    throw OutOfMemory(); // Unchecked exception thrown correctly
 }
 void InitializeSocket() noexcept(false)
 {
-bool validParameters = true;
+    bool validParameters = true;
 
 
 // ...
-if (!validParameters)
-{
-throw InvalidArguments("Invalid parameters passed");
+    if (!validParameters)
+    {
+        throw InvalidArguments("Invalid parameters passed");
 
 
 // Unchecked
@@ -79,23 +79,23 @@ throw InvalidArguments("Invalid parameters passed");
 // thrown
 // correctly
 
-}
+    }
 }
 void SendData(std::int32_t socket) noexcept(false)
 {
 // ...
-bool isSentSuccessfully = true;
+    bool isSentSuccessfully = true;
 
 
 // ...
-if (!isSentSuccessfully)
+    if (!isSentSuccessfully)
 
 
 
 
 
-{
-throw CommunicationError("Could not send data");
+    {
+        throw CommunicationError("Could not send data");
 
 
 // Unchecked exception
@@ -103,17 +103,17 @@ throw CommunicationError("Could not send data");
 // exception should
 // be.
 
-}
+    }
 }
 void IterateOverContainer(const std::vector<std::int32_t>& container,
-std::uint64_t length) noexcept(false)
+                          std::uint64_t length) noexcept(false)
 {
-for (std::uint64_t idx{0U}; idx < length; ++idx)
-{
-int32_t value = container.at(idx); // at() throws std::out_of_range
+    for (std::uint64_t idx{0U}; idx < length; ++idx)
+    {
+        int32_t value = container.at(idx); // at() throws std::out_of_range
 // exception when passed integer
 // exceeds the size of container.
 // Unchecked exception thrown
 // correctly
-}
+    }
 }

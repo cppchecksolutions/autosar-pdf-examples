@@ -8,6 +8,6 @@
 
 std::uint32_t Fn() noexcept
 {
-using LocalUIntPtr = std::uint32_t*;
-return 0U;
+    using LocalUIntPtr = std::uint32_t*;
+    return 0U;
 }

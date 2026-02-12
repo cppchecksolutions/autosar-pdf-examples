@@ -6,7 +6,7 @@
 #include <string>
 void F()
 {
-const std::string a = "\k";         // Non-compliant
-const std::string b = "\n";         // Compliant
-const std::string c = "\U0001f34c"; // Compliant
+    const std::string a = "\k";     // Non-compliant
+    const std::string b = "\n";     // Compliant
+    const std::string c = "\U0001f34c"; // Compliant
 }

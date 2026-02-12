@@ -7,41 +7,41 @@
 class A
 {
 public:
-A() = default;
-A& operator*=(std::int32_t i) // Non-compliant
-{
+    A() = default;
+    A& operator*=(std::int32_t i) // Non-compliant
+    {
 // ...
-return *this;
-}
+        return *this;
+    }
 };
 A F1() noexcept
 {
-return A{};
+    return A{};
 }
 class B
 {
 public:
-B() = default;
-B& operator*=(std::int32_t) & // Compliant
-{
+    B() = default;
+    B& operator*=(std::int32_t) & // Compliant
+    {
 // ...
-return *this;
-}
+        return *this;
+    }
 };
 B F2() noexcept
 {
-return B{};
+    return B{};
 }
 std::int32_t F3() noexcept
 {
-return 1;
+    return 1;
 }
 int main(int, char**)
 {
-F1() *= 10; // Temporary result of f1() multiplied by 10. No compile-time
+    F1() *= 10; // Temporary result of f1() multiplied by 10. No compile-time
 // error.
-;
+    ;
 // f2() *= 10; // Compile-time error due to ref-qualifier
-;
+    ;
 // f3() *= 10; // Compile-time error on built-in type
 }

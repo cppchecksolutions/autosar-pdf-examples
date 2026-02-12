@@ -17,46 +17,46 @@ extern "C" void FatalError(const char* msg)
 
 extern "C" void* CxaAllocateExceptionDynamically(size_t thrownSize)
 {
-size_t size = thrownSize + sizeof(CxaException);
-CxaException* buffer = static_cast<CxaException*>(
-malloc(size)); // Non-compliant - dynamic memory allocation used
+    size_t size = thrownSize + sizeof(CxaException);
+    CxaException* buffer = static_cast<CxaException*>(
+        malloc(size)); // Non-compliant - dynamic memory allocation used
 
 
-if (!buffer)
-{
-FatalError("Not enough memory to allocate exception!");
-}
+    if (!buffer)
+    {
+        FatalError("Not enough memory to allocate exception!");
+    }
 
 
-memset(buffer, 0, sizeof(CxaException));
-return buffer + 1;
+    memset(buffer, 0, sizeof(CxaException));
+    return buffer + 1;
 }
 extern "C" void* StaticMalloc(size_t size)
 {
-void* mem = NULL;
+    void* mem = NULL;
 // Allocates memory using static memory pool
 
 
 
 
 
-return mem;
+    return mem;
 }
 extern "C" void* CxaAllocateExceptionStatically(size_t thrownSize)
 {
-size_t size = thrownSize + sizeof(CxaException);
-CxaException* buffer = static_cast<CxaException*>(StaticMalloc(
-size)); // Compliant - memory allocation on static memory pool used
+    size_t size = thrownSize + sizeof(CxaException);
+    CxaException* buffer = static_cast<CxaException*>(StaticMalloc(
+                                                          size)); // Compliant - memory allocation on static memory pool used
 
 
-if (!buffer)
-{
-FatalError("Not enough memory to allocate exception!");
-}
+    if (!buffer)
+    {
+        FatalError("Not enough memory to allocate exception!");
+    }
 
 
-memset(buffer, 0, sizeof(CxaException));
-return buffer + 1;
+    memset(buffer, 0, sizeof(CxaException));
+    return buffer + 1;
 
 
 }

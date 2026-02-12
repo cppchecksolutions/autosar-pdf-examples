@@ -10,11 +10,13 @@
 class BoolWrapper
 {
 public:
-BoolWrapper() = default;
-constexpr BoolWrapper(bool b) : b_(b) {}
-constexpr operator bool() const { return b_; }
+    BoolWrapper() = default;
+    constexpr BoolWrapper(bool b) : b_(b) {}
+    constexpr operator bool() const {
+        return b_;
+    }
 private:
-bool b_{};
+    bool b_{};
 };
 
 // implicit by design
@@ -23,9 +25,9 @@ bool b_{};
 
 void Fn() noexcept
 {
-std::vector<std::uint8_t> v1;
-std::vector<bool> v2;
-std::vector<BoolWrapper> v3{true, false, true, false};
+    std::vector<std::uint8_t> v1;
+    std::vector<bool> v2;
+    std::vector<BoolWrapper> v3{true, false, true, false};
 }
 
 // Compliant

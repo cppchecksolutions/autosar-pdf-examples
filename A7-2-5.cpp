@@ -7,14 +7,14 @@
 //compliant
 enum class WebpageColors: std::uint32_t
 {
-Red,
-Blue,
-Green
+    Red,
+    Blue,
+    Green
 };
 //non-compliant
 enum class Misc: std::uint32_t
 {
-Yellow,
-Monday,
-Holiday
+    Yellow,
+    Monday,
+    Holiday
 };

@@ -7,8 +7,8 @@
 #include <string>
 void F1() noexcept
 {
-char buffer[10];
-std::cin >> buffer; // Non-compliant - this could lead to a buffer overflow
+    char buffer[10];
+    std::cin >> buffer; // Non-compliant - this could lead to a buffer overflow
 }
 void F2() noexcept
 
@@ -17,9 +17,9 @@ void F2() noexcept
 
 
 {
-std::string string1;
-std::string string2;
-std::cin >> string1 >> string2;
+    std::string string1;
+    std::string string2;
+    std::cin >> string1 >> string2;
 
 
 // Compliant - no buffer overflows
@@ -27,26 +27,26 @@ std::cin >> string1 >> string2;
 }
 void F3(std::istream& in) noexcept
 {
-char buffer[32];
+    char buffer[32];
 
 
-try
-{
+    try
+    {
 
 
-in.read(buffer, sizeof(buffer));
+        in.read(buffer, sizeof(buffer));
 
 
-}
+    }
 
 
-catch (std::ios_base::failure&)
-{
+    catch (std::ios_base::failure&)
+    {
 // Handle an error
-}
+    }
 
 
-std::string str(buffer);
+    std::string str(buffer);
 
 
 // Non-compliant - if ’buffer’ is not null
@@ -56,26 +56,26 @@ std::string str(buffer);
 }
 void F4(std::istream& in) noexcept
 {
-char buffer[32];
+    char buffer[32];
 
 
-try
-{
+    try
+    {
 
 
-in.read(buffer, sizeof(buffer));
+        in.read(buffer, sizeof(buffer));
 
 
-}
+    }
 
 
-catch (std::ios_base::failure&)
-{
+    catch (std::ios_base::failure&)
+    {
 // Handle an error
-}
+    }
 
 
-std::string str(buffer, in.gcount());
+    std::string str(buffer, in.gcount());
 
 
 // Compliant

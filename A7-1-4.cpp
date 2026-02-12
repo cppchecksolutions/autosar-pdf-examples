@@ -6,12 +6,12 @@
 #include <cstdint>
 std::int32_t F1(register std::int16_t number) noexcept // Non-compliant
 {
-return ((number * number) + number);
+    return ((number * number) + number);
 }
 void F2(std::int16_t number) noexcept // Compliant
 {
-register std::int8_t x = 10;
+    register std::int8_t x = 10;
 // Non-compliant
-std::int32_t result = F1(number); // Compliant
+    std::int32_t result = F1(number); // Compliant
 // ...
 }

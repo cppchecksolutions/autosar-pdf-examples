@@ -11,33 +11,35 @@
 class A
 {
 public:
-A(std::uint32_t a) : a(a) {}
-std::uint32_t GetA() const noexcept { return a; }
+    A(std::uint32_t a) : a(a) {}
+    std::uint32_t GetA() const noexcept {
+        return a;
+    }
 
 
 private:
-std::uint32_t a;
+    std::uint32_t a;
 };
 
 
 bool Sum(const A* lhs, const A* rhs)
 {
 //non-compliant, not checking if pointer is invalid
-return lhs->GetA() + rhs->GetA();
+    return lhs->GetA() + rhs->GetA();
 }
 
 
 int main(void)
 {
-auto l = std::make_shared<A>(3);
-decltype(l) r;
+    auto l = std::make_shared<A>(3);
+    decltype(l) r;
 
 
-auto sum = Sum(l.get(), r.get());
+    auto sum = Sum(l.get(), r.get());
 
 
-std::cout << sum << std::endl;
-return 0;
+    std::cout << sum << std::endl;
+    return 0;
 
 
 }

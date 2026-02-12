@@ -10,20 +10,22 @@
 
 // @checkedException
 class CommunicationError
-: public std::exception // Compliant - communication error is "checked"
+    : public std::exception // Compliant - communication error is "checked"
 {
 public:
-explicit CommunicationError(const char* message) : msg(message) {}
-CommunicationError(CommunicationError const&) noexcept = default;
-CommunicationError& operator=(CommunicationError const&) noexcept = default;
-~CommunicationError() override = default;
+    explicit CommunicationError(const char* message) : msg(message) {}
+    CommunicationError(CommunicationError const&) noexcept = default;
+    CommunicationError& operator=(CommunicationError const&) noexcept = default;
+    ~CommunicationError() override = default;
 
 
-const char* what() const noexcept override { return msg; }
+    const char* what() const noexcept override {
+        return msg;
+    }
 
 
 private:
-const char* msg;
+    const char* msg;
 
 
 };
@@ -31,10 +33,10 @@ const char* msg;
 
 // @checkedException
 class BusError
-: public CommunicationError // Compliant - bus error is "checked"
+    : public CommunicationError // Compliant - bus error is "checked"
 {
 public:
-using CommunicationError::CommunicationError;
+    using CommunicationError::CommunicationError;
 };
 
 
@@ -44,7 +46,7 @@ class Timeout : public std::runtime_error
 
 {
 public:
-using std::runtime_error::runtime_error;
+    using std::runtime_error::runtime_error;
 
 
 // Compliant - communication timeout
@@ -71,7 +73,7 @@ class PreconditionsError : public std::exception
 
 void Fn1(std::uint8_t* buffer, std::uint8_t bufferLength) noexcept(false)
 {
-bool sentSuccessfully = true;
+    bool sentSuccessfully = true;
 
 
 // ...
@@ -80,67 +82,67 @@ bool sentSuccessfully = true;
 
 
 
-if (!sentSuccessfully)
-{
-throw CommunicationError(
-"Could not send data");
-}
+    if (!sentSuccessfully)
+    {
+        throw CommunicationError(
+                  "Could not send data");
+    }
 
 // Checked exception thrown correctly
 
 }
 void Fn2(std::uint8_t* buffer, std::uint8_t bufferLength) noexcept(false)
 {
-bool initSuccessfully = true;
+    bool initSuccessfully = true;
 
 
-if (!initSuccessfully)
-{
-throw PreconditionsError();
+    if (!initSuccessfully)
+    {
+        throw PreconditionsError();
 
 
 // An exception thrown on preconditions
 // check failure should be "Unchecked", but
 // PreconditionsError is "Checked"
 
-}
+    }
 
 
 // ...
-bool sentSuccessfully = true;
-bool isTimeout = false;
+    bool sentSuccessfully = true;
+    bool isTimeout = false;
 
 
 // ...
-if (!sentSuccessfully)
-{
-throw BusError(
-"Could not send data");
-}
+    if (!sentSuccessfully)
+    {
+        throw BusError(
+                  "Could not send data");
+    }
 
 // Checked exception thrown correctly
 
 
 // ...
-if (isTimeout)
-{
-throw Timeout("Timeout reached");
-}
+    if (isTimeout)
+    {
+        throw Timeout("Timeout reached");
+    }
 
 // Checked exception thrown correctly
 
 }
 void Fn3(std::uint8_t* buffer) noexcept(false)
 {
-bool isResourceBusy = false;
+    bool isResourceBusy = false;
 
 
 // ...
-if (isResourceBusy)
-{
-throw std::runtime_error(
-"Resource is busy now");
-}
+    if (isResourceBusy)
+    {
+        throw std::runtime_error(
+                  "Resource is busy now");
+    }
 
 // Checked exception thrown correctly
 
@@ -151,25 +153,25 @@ public:
 // Implementation
 
 
-Thread() noexcept(false)
+    Thread() noexcept(false)
 
 
 
-{
+    {
 
 
-bool resourcesAvailable = false;
+        bool resourcesAvailable = false;
 // ...
-if (!resourcesAvailable)
-{
-throw std::system_error(
-static_cast<int>(std::errc::resource_unavailable_try_again),
-std::generic_category()); // Compliant - correct usage of
+        if (!resourcesAvailable)
+        {
+            throw std::system_error(
+                      static_cast<int>(std::errc::resource_unavailable_try_again),
+                      std::generic_category()); // Compliant - correct usage of
 // checked exception system_error
-}
+        }
 
 
-}
+    }
 
 
 };

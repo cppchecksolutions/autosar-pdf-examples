@@ -12,11 +12,10 @@ public:
 
 
 
-A(A&& oth)
-: x(std::move(oth.x)),
-s(std::move(oth.s))
-{
-}
+    A(A&& oth)
+        : x(std::move(oth.x)),
+        s(std::move(oth.s))
+    {}
 
 
 // Compliant
@@ -24,8 +23,8 @@ s(std::move(oth.s))
 
 
 private:
-std::int32_t x;
-std::string s;
+    std::int32_t x;
+    std::string s;
 
 
 };
@@ -33,24 +32,23 @@ class B
 {
 public:
 // ...
-B(B&& oth)
-: x(oth.x),
+    B(B&& oth)
+        : x(oth.x),
 
 
-s(oth.s)
+        s(oth.s)
 
 
 // Compliant by exception, std::int32_t is of scalar
 // type
 // Non-compliant
 
-{
-}
+    {}
 
 
 private:
-std::int32_t x;
-std::string s;
+    std::int32_t x;
+    std::string s;
 
 
 };
@@ -58,19 +56,18 @@ class C
 {
 public:
 // ...
-C(C&& oth)
-: x(oth.x),
-s(std::move(oth.s))
-{
-}
+    C(C&& oth)
+        : x(oth.x),
+        s(std::move(oth.s))
+    {}
 
 // Compliant by exception
 // Compliant
 
 
 private:
-std::int32_t x = 0;
-std::string s = "Default string";
+    std::int32_t x = 0;
+    std::string s = "Default string";
 
 
 };

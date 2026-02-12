@@ -13,12 +13,12 @@
 // Non-Compliant: non-optional parameter passed by pointer
 int32_t Sum(const std::vector<int32_t> *v)
 {
-return std::accumulate(v->begin(), v->end(), 0);
+    return std::accumulate(v->begin(), v->end(), 0);
 }
 
 
 // Compliant: non-optional parameter passed by reference
 int32_t Sum(const std::vector<int32_t> &v)
 {
-return std::accumulate(v.begin(), v.end(), 0);
+    return std::accumulate(v.begin(), v.end(), 0);
 }

@@ -12,41 +12,41 @@ class A
 {
 public:
 //compliant with (2)
-template <typename T>
-void Foo(T&& t)
-{
-std::cout << __PRETTY_FUNCTION__ << " defined inside with param: " << t
-<< std::endl;
-}
+    template<typename T>
+    void Foo(T&& t)
+    {
+        std::cout << __PRETTY_FUNCTION__ << " defined inside with param: " << t
+                  << std::endl;
+    }
 
 
 //non-compliant with (2)
-template <typename T>
-void Bar(T&& t);
+    template<typename T>
+    void Bar(T&& t);
 
 
 //compliant with (1)
-std::uint32_t GetVal() const noexcept
-{
-return val;
-}
+    std::uint32_t GetVal() const noexcept
+    {
+        return val;
+    }
 
 
 //non-compliant with (1)
-std::uint32_t GetVal2() const noexcept;
+    std::uint32_t GetVal2() const noexcept;
 
 
 private:
-std::uint32_t val = 5;
+    std::uint32_t val = 5;
 };
 
 
 
-template <typename T>
+template<typename T>
 void A::Bar(T&& t)
 {
-std::cout << __PRETTY_FUNCTION__ << " defined outside with param: " << t <<
-std::endl;
+    std::cout << __PRETTY_FUNCTION__ << " defined outside with param: " << t <<
+        std::endl;
 }
 
 
@@ -55,58 +55,58 @@ std::uint32_t A::GetVal2() const noexcept
 
 
 
-return val;
+    return val;
 
 
 }
 
 
-template <typename T>
+template<typename T>
 class B
 {
 public:
-B(const T& x) : t(x) {}
+    B(const T& x) : t(x) {}
 
 
 //compliant with (3)
-void display() const noexcept
-{
-std::cout << t << std::endl;
-}
+    void display() const noexcept
+    {
+        std::cout << t << std::endl;
+    }
 
 
 //non-compliant with (3)
-void display2() const noexcept;
+    void display2() const noexcept;
 
 
 private:
-T t;
+    T t;
 };
 
 
-template <typename T>
+template<typename T>
 void B<T>::display2() const noexcept
 {
-std::cout << t << std::endl;
+    std::cout << t << std::endl;
 }
 
 
 int main(void)
 {
-std::uint32_t tmp = 5;
-A a;
-a.Foo(3.14f);
-a.Bar(5);
+    std::uint32_t tmp = 5;
+    A a;
+    a.Foo(3.14f);
+    a.Bar(5);
 
 
-std::cout << a.GetVal() << std::endl;
+    std::cout << a.GetVal() << std::endl;
 
 
-B<std::int32_t> b(7);
-b.display();
+    B<std::int32_t> b(7);
+    b.display();
 
 
-return 0;
+    return 0;
 
 
 }

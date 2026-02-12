@@ -9,18 +9,18 @@ void Fn() noexcept
 
 
 
-auto lambda1 = []() -> std::uint8_t {
-std::uint8_t ret = 0U;
+    auto lambda1 = []() -> std::uint8_t {
+        std::uint8_t ret = 0U;
 // ...
-return ret;
-}; // Compliant
-auto lambda2 = []() {
+        return ret;
+    }; // Compliant
+    auto lambda2 = []() {
 // ...
-return 0U;
-};
+        return 0U;
+    };
 // Non-compliant - returned type is not specified
-auto x = lambda1(); // Type of x is std::uint8_t
-auto y = lambda2(); // What is the type of y?
+    auto x = lambda1(); // Type of x is std::uint8_t
+    auto y = lambda2(); // What is the type of y?
 
 
 }

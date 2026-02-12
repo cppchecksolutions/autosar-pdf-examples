@@ -13,27 +13,31 @@
 class Complex
 {
 public:
-Complex (double r, double i = 0.0) : re(r), im(i) {}
-explicit operator double() const noexcept { return re; }
-double AsDouble() const noexcept { return re; }
+    Complex (double r, double i = 0.0) : re(r), im(i) {}
+    explicit operator double() const noexcept {
+        return re;
+    }
+    double AsDouble() const noexcept {
+        return re;
+    }
 private:
-double re;
-double im;
+    double re;
+    double im;
 };
 
 
 int main(void)
 {
-Complex c(2.0f);
+    Complex c(2.0f);
 
 
-std::cout << (double) c << std::endl;
+    std::cout << (double) c << std::endl;
 //compliant with A13-5-2, noncompliant with A13-5-3
-std::cout << c.AsDouble() << std::endl; //compliant
+    std::cout << c.AsDouble() << std::endl; //compliant
 
 
 
-return 0;
+    return 0;
 
 
 }

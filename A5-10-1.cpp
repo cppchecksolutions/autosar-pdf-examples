@@ -6,20 +6,20 @@
 class A
 {
 public:
-virtual ~A() = default;
-void F1() noexcept {}
-void F2() noexcept {}
-virtual void F3() noexcept {}
+    virtual ~A() = default;
+    void F1() noexcept {}
+    void F2() noexcept {}
+    virtual void F3() noexcept {}
 };
 
 
 void Fn()
 {
-bool b1 = (&A::F1 == &A::F2);
-bool b2 = (&A::F1 == nullptr);
-bool b3 = (&A::F3 == nullptr);
-bool b4 = (&A::F3 != nullptr);
-bool b5 = (&A::F3 == &A::F1);
+    bool b1 = (&A::F1 == &A::F2);
+    bool b2 = (&A::F1 == nullptr);
+    bool b3 = (&A::F3 == nullptr);
+    bool b4 = (&A::F3 != nullptr);
+    bool b5 = (&A::F3 == &A::F1);
 }
 
 // Compliant

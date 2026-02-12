@@ -14,8 +14,8 @@ void* MallocBad(size_t size)
 
 
 {
-void* (*libcMalloc)(size_t) = (void* (*)(size_t))dlsym(RTLD_NEXT, "malloc");
-return libcMalloc(size);
+    void* (*libcMalloc)(size_t) = (void* (*)(size_t))dlsym(RTLD_NEXT, "malloc");
+    return libcMalloc(size);
 
 
 // Non-compliant, malloc from libc does not
@@ -31,11 +31,11 @@ void FreeBad(void* ptr)
 // deterministic execution time
 
 {
-void (*libcFree)(void*) = (void (*)(void*))dlsym(RTLD_NEXT, "free");
+    void (*libcFree)(void*) = (void (*)(void*))dlsym(RTLD_NEXT, "free");
 
 
 
-libcFree(ptr);
+    libcFree(ptr);
 
 
 }

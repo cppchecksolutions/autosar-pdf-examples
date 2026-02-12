@@ -8,58 +8,58 @@
 void F1() noexcept(false);
 void F2() // Non-compliant
 {
-F1(); // A call to throwing f1() may result in an implicit call to
+    F1(); // A call to throwing f1() may result in an implicit call to
 // std::terminate()
 }
 void F3() // Compliant
 {
-try
-{
-F1(); // Handles all exceptions from f1() and does not re-throw
-}
-catch (...)
-{
+    try
+    {
+        F1(); // Handles all exceptions from f1() and does not re-throw
+    }
+    catch (...)
+    {
 // Handle an exception
-}
+    }
 }
 void F4(const char* log)
 {
 // Report a log error
 // ...
-std::exit(0); // Call std::exit() function which safely cleans up resources
+    std::exit(0); // Call std::exit() function which safely cleans up resources
 }
 void F5() // Compliant by exception
 {
-try
-{
-F1();
+    try
+    {
+        F1();
 
 
 
-}
-catch (...)
-{
-F4("f1() function failed");
-}
+    }
+    catch (...)
+    {
+        F4("f1() function failed");
+    }
 
 
 }
 int main(int, char**)
 {
-if (std::atexit(&F2) != 0)
-{
+    if (std::atexit(&F2) != 0)
+    {
 // Handle an error
-}
+    }
 
 
-if (std::atexit(&F3) != 0)
-{
+    if (std::atexit(&F3) != 0)
+    {
 // Handle an error
-}
+    }
 
 
 // ...
-return 0;
+    return 0;
 
 
 }

@@ -7,26 +7,26 @@
 #include <stdexcept>
 void F(std::int32_t i)
 {
-std::int32_t* a = nullptr;
+    std::int32_t* a = nullptr;
 
 
 // __try // Non-compliant - __try is a part of Visual Studio extension
-try // Compliant - try keyword is a part of C++ Language Standard
-{
-a = new std::int32_t[i];
+    try // Compliant - try keyword is a part of C++ Language Standard
+    {
+        a = new std::int32_t[i];
 // ...
-}
+    }
 
 
 // __finally // Non-compliant - __finally is a part of Visual Studio
 // extension
-catch (
-std::exception&) // Compliant - C++ Language Standard does not define
+    catch (
+        std::exception&) // Compliant - C++ Language Standard does not define
 // finally block, only try and catch blocks
-{
-delete[] a;
-a = nullptr;
-}
+    {
+        delete[] a;
+        a = nullptr;
+    }
 
 
 }

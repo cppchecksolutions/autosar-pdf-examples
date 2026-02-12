@@ -8,7 +8,7 @@
 
 void Fn() noexcept
 {
-std::int32_t sum = 0; // Compliant
+    std::int32_t sum = 0; // Compliant
 // std::int32_t Â£_value = 10; // Non-compliant
 // sum += Â£_value; // Non-compliant
 // Variable sum stores Â£ pounds // Non-compliant

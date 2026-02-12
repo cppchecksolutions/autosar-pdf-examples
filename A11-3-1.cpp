@@ -6,13 +6,13 @@
 class A
 {
 public:
-A& operator+=(A const& oth);
-friend A const operator+(A const& lhs, A const& rhs); // Non-compliant
+    A& operator+=(A const& oth);
+    friend A const operator+(A const& lhs, A const& rhs); // Non-compliant
 };
 class B
 {
 public:
-B& operator+=(B const& oth);
+    B& operator+=(B const& oth);
 };
 B const operator+(B const& lhs, B const& rhs) // Compliant
 {

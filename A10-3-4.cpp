@@ -6,27 +6,27 @@
 class A
 {
 public:
-virtual A& operator=(A const& oth) = 0;
+    virtual A& operator=(A const& oth) = 0;
 // Non-compliant
-virtual A& operator+=(A const& rhs) = 0; // Non-compliant
+    virtual A& operator+=(A const& rhs) = 0; // Non-compliant
 };
 class B : public A
 {
 public:
-B& operator=(A const& oth) override // It needs to take an argument of type
+    B& operator=(A const& oth) override // It needs to take an argument of type
 // A& in order to override
-{
-return *this;
-}
-B& operator+=(A const& oth) override // It needs to take an argument of
+    {
+        return *this;
+    }
+    B& operator+=(A const& oth) override // It needs to take an argument of
 // type A& in order to override
-{
-return *this;
-}
-B& operator-=(B const& oth) // Compliant
-{
-return *this;
-}
+    {
+        return *this;
+    }
+    B& operator-=(B const& oth) // Compliant
+    {
+        return *this;
+    }
 };
 class C : public A
 {
@@ -34,28 +34,28 @@ public:
 
 
 
-C& operator=(A const& oth) override
+    C& operator=(A const& oth) override
 
 
-{
+    {
 
 
-return *this;
+        return *this;
 
 
-}
-C& operator+=(A const& oth) override
+    }
+    C& operator+=(A const& oth) override
 
 
-{
+    {
 
 
-return *this;
-}
-C& operator-=(C const& oth)
-{
-return *this;
-}
+        return *this;
+    }
+    C& operator-=(C const& oth)
+    {
+        return *this;
+    }
 
 
 // It needs to take an argument of type
@@ -79,7 +79,7 @@ signature
 //
 {
 //
-return *this;
+    return *this;
 //
 }
 //
@@ -91,30 +91,30 @@ signature
 //
 {
 //
-return *this;
+    return *this;
 //
 }
 //};
 void Fn() noexcept
 {
-B b;
-C c;
-b = c;
+    B b;
+    C c;
+    b = c;
 // Calls B::operator= and accepts an argument of type C
-b += c; // Calls B::operator+= and accepts an argument of type C
-c = b;
+    b += c; // Calls B::operator+= and accepts an argument of type C
+    c = b;
 // Calls C::operator= and accepts an argument of type B
-c += b; // Calls C::operator+= and accepts an argument of type B
+    c += b; // Calls C::operator+= and accepts an argument of type B
 // b -= c; // Compilation error, because of types mismatch. Expected
 // behavior
 // c -= b; // Compilation error, because of types mismatch. Expected
 // behavior
 
 
-B b2;
-C c2;
-b -= b2;
-c -= c2;
+    B b2;
+    C c2;
+    b -= b2;
+    c -= c2;
 
 
 }

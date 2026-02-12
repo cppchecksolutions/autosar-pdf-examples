@@ -9,11 +9,15 @@
 class A
 {
 public:
-A(std::int32_t l) noexcept : limit{l} {}
+    A(std::int32_t l) noexcept : limit{l} {}
 //compliant
-std::int32_t Limit() const noexcept { return limit; }
+    std::int32_t Limit() const noexcept {
+        return limit;
+    }
 //compliant
-void SetLimit(std::int32_t l) { limit = l; }
+    void SetLimit(std::int32_t l) {
+        limit = l;
+    }
 
 
 //non-compliant
@@ -30,5 +34,5 @@ void SetLimit(std::int32_t l) { limit = l; }
 
 
 private:
-std::int32_t limit;
+    std::int32_t limit;
 };

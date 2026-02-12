@@ -12,33 +12,33 @@
 
 void Fn1(std::vector<std::int32_t>& v) noexcept
 {
-for (std::vector<std::int32_t>::const_iterator iter{v.cbegin()},
-end{v.cend()};
-iter != end;
-++iter) // Compliant
-{
+    for (std::vector<std::int32_t>::const_iterator iter{v.cbegin()},
+         end{v.cend()};
+         iter != end;
+         ++iter) // Compliant
+    {
 // ...
-}
+    }
 }
 
 
 void Fn2(std::vector<std::int32_t>& v) noexcept
 {
-for (auto iter{v.cbegin()}, end{v.cend()}; iter != end;
-++iter) // Compliant
-{
+    for (auto iter{v.cbegin()}, end{v.cend()}; iter != end;
+         ++iter) // Compliant
+    {
 // ...
-}
+    }
 }
 
 
 void Fn3(std::vector<std::int32_t>& v) noexcept
 {
-for (std::vector<std::int32_t>::const_iterator iter{v.begin()},
-end{v.end()};
-iter != end;
-++iter) // Non-compliant
-{
+    for (std::vector<std::int32_t>::const_iterator iter{v.begin()},
+         end{v.end()};
+         iter != end;
+         ++iter) // Non-compliant
+    {
 // ...
-}
+    }
 }

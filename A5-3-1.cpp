@@ -7,22 +7,24 @@
 bool SideEffects() noexcept
 {
 // Implementation
-return true;
+    return true;
 }
 class A
 {
 public:
-static A& F1() noexcept { return a; }
-virtual ~A() {}
+    static A& F1() noexcept {
+        return a;
+    }
+    virtual ~A() {}
 
 
 private:
-static A a;
+    static A a;
 };
 A A::a;
 void F2() noexcept(false)
 {
-typeid(SideEffects()); // Non-compliant - sideEffects() function not called
-typeid(A::F1()); // Non-compliant - A::f1() functions called to determine
+    typeid(SideEffects()); // Non-compliant - sideEffects() function not called
+    typeid(A::F1()); // Non-compliant - A::f1() functions called to determine
 // the polymorphic type
 }

@@ -10,12 +10,12 @@
 
 int main(void)
 {
-std::int16_t a = 0x0f0f; //non-compliant
-std::int16_t b = 0x0f0F; //non-compliant
-std::int16_t c = 0x0F0F; //compliant
+    std::int16_t a = 0x0f0f; //non-compliant
+    std::int16_t b = 0x0f0F; //non-compliant
+    std::int16_t c = 0x0F0F; //compliant
 
 
-return 0;
+    return 0;
 
 
 }

@@ -11,7 +11,7 @@ void Print1(char* format, ...)  // Non-compliant - variadic arguments are used
 }
 
 
-template <typename First, typename... Rest>
+template<typename First, typename ... Rest>
 void Print2(const First& first, const Rest&... args)
 {
 // ...

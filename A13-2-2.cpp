@@ -7,17 +7,16 @@
 
 
 class A
-{
-};
+{};
 
 
 A operator+(A const&, A const&) noexcept // Compliant
 {
-return A{};
+    return A{};
 }
 std::int32_t operator/(A const&, A const&) noexcept // Compliant
 {
-return 0;
+    return 0;
 }
 
 
@@ -26,13 +25,13 @@ return 0;
 
 A operator&(A const&, A const&)noexcept // Compliant
 {
-return A{};
+    return A{};
 }
 const A operator-(A const&, std::int32_t) noexcept // Non-compliant
 {
-return A{};
+    return A{};
 }
 A* operator|(A const&, A const&) noexcept // Non-compliant
 {
-return new A{};
+    return new A{};
 }

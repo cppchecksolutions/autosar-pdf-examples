@@ -11,16 +11,20 @@
 void Fn1(const std::vector<int16_t> &v)
 {
 // Non-compliant: identical unnamed lambda expression
-if (std::none_of(v.begin(), v.end(),
-[] (int16_t i) { return i < 0; }))
-{
+    if (std::none_of(v.begin(), v.end(),
+                     [] (int16_t i) {
+        return i < 0;
+    }))
+    {
 // ...
-}
-else if (std::all_of(v.begin(), v.end(),
-[] (int16_t i) { return i < 0; }))
-{
+    }
+    else if (std::all_of(v.begin(), v.end(),
+                         [] (int16_t i) {
+        return i < 0;
+    }))
+    {
 // ...
-}
+    }
 }
 
 
@@ -32,17 +36,19 @@ void Fn2(const std::vector<int16_t> &v)
 
 {
 // Compliant: re-using lambda expression
-auto is_negative = [] (int16_t i) { return i < 0; };
+    auto is_negative = [] (int16_t i) {
+        return i < 0;
+    };
 
 
-if (std::none_of(v.begin(), v.end(), is_negative))
-{
+    if (std::none_of(v.begin(), v.end(), is_negative))
+    {
 // ...
-}
-else if (std::all_of(v.begin(), v.end(), is_negative))
-{
+    }
+    else if (std::all_of(v.begin(), v.end(), is_negative))
+    {
 // ...
-}
+    }
 
 
 }

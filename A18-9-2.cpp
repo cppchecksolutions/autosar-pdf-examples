@@ -9,25 +9,21 @@
 class A
 {
 public:
-explicit A(std::string&& s)
-: str(std::move(s)) // Compliant - forwarding rvalue reference
-{
-}
+    explicit A(std::string&& s)
+        : str(std::move(s)) // Compliant - forwarding rvalue reference
+    {}
 
 
 private:
-std::string str;
+    std::string str;
 };
 class B
-{
-};
+{};
 void Fn1(const B& lval)
-{
-}
+{}
 void Fn1(B&& rval)
-{
-}
-template <typename T>
+{}
+template<typename T>
 
 
 
@@ -35,22 +31,22 @@ template <typename T>
 
 void Fn2(T&& param)
 {
-Fn1(std::forward<T>(param)); // Compliant - forwarding forwarding reference
+    Fn1(std::forward<T>(param)); // Compliant - forwarding forwarding reference
 }
-template <typename T>
+template<typename T>
 void Fn3(T&& param)
 {
-Fn1(std::move(param)); // Non-compliant - forwarding forwarding reference
+    Fn1(std::move(param)); // Non-compliant - forwarding forwarding reference
 // via std::move
 }
 void Fn4() noexcept
 {
-B b1;
-B& b2 = b1;
-Fn2(b2);
+    B b1;
+    B& b2 = b1;
+    Fn2(b2);
 // fn1(const B&) is called
-Fn2(std::move(b1)); // fn1(B&&) is called
-Fn3(b2);
+    Fn2(std::move(b1)); // fn1(B&&) is called
+    Fn3(b2);
 // fn1(B&&) is called
-Fn3(std::move(b1)); // fn1(B&&) is called
+    Fn3(std::move(b1)); // fn1(B&&) is called
 }

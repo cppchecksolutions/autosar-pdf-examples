@@ -12,26 +12,22 @@
 
 
 class B
-{
-};
+{};
 
 
 class C1 : public virtual B
-{
-};
+{};
 
 // violates M10-1-1
 
 class C2 : public virtual B
-{
-};
+{};
 
 // violates M10-1-1
 
 
 class D : public C1, public C2
-{
-};
+{};
 
 
 void f(B const* b){};
@@ -39,14 +35,14 @@ void f(B const* b){};
 
 void example1()
 {
-D* d = new D(); // lifetime of d starts (violates A18-5-2)
+    D* d = new D(); // lifetime of d starts (violates A18-5-2)
 // Use d
-delete d; // lifetime of d ends (violates A18-5-2)
+    delete d; // lifetime of d ends (violates A18-5-2)
 
 
 
 
-f(d);
+    f(d);
 
 
 // Non-compliant - Undefined behavior, even if argument is not used
@@ -61,17 +57,19 @@ f(d);
 //
 class E
 {
-std::initializer_list<int> lst;
+    std::initializer_list<int> lst;
 
 
 public:
 // Conceptually, this works as if a temporary array {1, 2, 3} was created
 // and a reference to this array was passed to the initializer_list. The
 // lifetime of the temporary array ends when the constructor finishes.
-E() : lst{1, 2, 3} {}
+    E() : lst{1, 2, 3} {}
 
 
-int first() const { return *lst.begin(); }
+    int first() const {
+        return *lst.begin();
+    }
 
 
 };
@@ -79,8 +77,8 @@ int first() const { return *lst.begin(); }
 
 void example2()
 {
-E e;
-std::out << e.first() << "\n";
+    E e;
+    std::out << e.first() << "\n";
 }
 
 // Non-compliant
@@ -119,8 +117,8 @@ void example4()
 
 
 
-std::string str;
-new (&a) std::vector<int>{};
+    std::string str;
+    new (&a) std::vector<int>{};
 
 
 }

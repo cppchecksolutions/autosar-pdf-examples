@@ -10,24 +10,24 @@
 class A
 {
 public:
-explicit A(std::uint32_t d) : d(d) {}
+    explicit A(std::uint32_t d) : d(d) {}
 
 
 
 
 
-bool operator==(const A& rhs) const noexcept
-{
-return d == rhs.d;
-}
-bool operator!=(const A& rhs) const noexcept
-{
-return d != rhs.d;
-}
+    bool operator==(const A& rhs) const noexcept
+    {
+        return d == rhs.d;
+    }
+    bool operator!=(const A& rhs) const noexcept
+    {
+        return d != rhs.d;
+    }
 
 
 private:
-std::uint32_t d;
+    std::uint32_t d;
 };
 
 
@@ -35,15 +35,15 @@ std::uint32_t d;
 class B
 {
 public:
-explicit B(std::uint32_t d) : d(d) {}
-bool operator==(const B& rhs) const noexcept
-{
-return d == rhs.d;
-}
-bool operator!=(const B& rhs) const noexcept
-{
-return !(*this==rhs);
-}
+    explicit B(std::uint32_t d) : d(d) {}
+    bool operator==(const B& rhs) const noexcept
+    {
+        return d == rhs.d;
+    }
+    bool operator!=(const B& rhs) const noexcept
+    {
+        return !(*this==rhs);
+    }
 private:
-std::uint32_t d;
+    std::uint32_t d;
 };

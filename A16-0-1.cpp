@@ -27,8 +27,8 @@
 
 #ifdef WIN32
 std::int32_t fn1(
-std::int16_t x,
-std::int16_t y) noexcept;
+    std::int16_t x,
+    std::int16_t y) noexcept;
 #endif
 
 // Non-compliant - not a file inclusion
@@ -61,11 +61,11 @@ std::int16_t y) noexcept;
 
 
 
-#define PLUS2(X) ((X) + 2) // Non-compliant - function should be used instead
+#define PLUS2(X) ((X) +2)  // Non-compliant - function should be used instead
 #define PI 3.14159F
 // Non-compliant - constexpr should be used instead
 #define std ::int32_t long // Non-compliant - ’using’ should be used instead
-#define STARTIF if( // Non-compliant - language redefinition
+#define STARTIF if ( // Non-compliant - language redefinition
 #define HEADER "filename.h" // Non-compliant - string literal
 
 

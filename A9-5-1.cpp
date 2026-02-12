@@ -9,36 +9,36 @@
 // Compliant
 struct Tagged
 {
-enum class TYPE
-{
-UINT,
-FLOAT
-};
-union {
-uint32_t u;
-float f;
-};
-TYPE which;
+    enum class TYPE
+    {
+        UINT,
+        FLOAT
+    };
+    union {
+        uint32_t u;
+        float f;
+    };
+    TYPE which;
 };
 
 
 int main(void)
 {
-Tagged un;
+    Tagged un;
 
 
-un.u = 12;
-un.which = Tagged::TYPE::UINT;
+    un.u = 12;
+    un.which = Tagged::TYPE::UINT;
 
 
-un.u = 3.14f;
+    un.u = 3.14f;
 
 
 
-un.which = Tagged::TYPE::FLOAT;
+    un.which = Tagged::TYPE::FLOAT;
 
 
-return 0;
+    return 0;
 
 
 }

@@ -7,11 +7,11 @@
 using IntPtr = std::int8_t*;
 struct S
 {
-std::int8_t* s1;
+    std::int8_t* s1;
 // Compliant
-std::int8_t** s2;
+    std::int8_t** s2;
 // Compliant
-std::int8_t*** s3; // Non-compliant
+    std::int8_t*** s3; // Non-compliant
 };
 S* ps1;
 // Compliant
@@ -32,8 +32,8 @@ std::int8_t*** (**pfunc4)();
 
 
 void Fn(std::int8_t* par1,
-std::int8_t** par2,
-std::int8_t*** par3,
+        std::int8_t** par2,
+        std::int8_t*** par3,
 
 
 // Compliant
@@ -41,10 +41,10 @@ std::int8_t*** par3,
 // Non-compliant
 
 
-IntPtr* par4,
-IntPtr* const* const par5,
-std::int8_t* par6[],
-std::int8_t** par7[])
+        IntPtr* par4,
+        IntPtr* const* const par5,
+        std::int8_t* par6[],
+        std::int8_t** par7[])
 
 
 // Compliant
@@ -53,13 +53,13 @@ std::int8_t** par7[])
 // Non-compliant
 
 {
-std::int8_t* ptr1;
-std::int8_t** ptr2;
-std::int8_t*** ptr3;
-IntPtr* ptr4;
-IntPtr* const* const ptr5 = nullptr;
-std::int8_t* ptr6[10];
-std::int8_t** ptr7[10];
+    std::int8_t* ptr1;
+    std::int8_t** ptr2;
+    std::int8_t*** ptr3;
+    IntPtr* ptr4;
+    IntPtr* const* const ptr5 = nullptr;
+    std::int8_t* ptr6[10];
+    std::int8_t** ptr7[10];
 
 // Compliant
 // Compliant

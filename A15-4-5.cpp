@@ -24,7 +24,7 @@ class BusError : public CommunicationError
 class Timeout : public std::runtime_error
 {
 public:
-using std::runtime_error::runtime_error;
+    using std::runtime_error::runtime_error;
 // Implementation
 };
 /// @throw CommunicationError Communication error
@@ -32,32 +32,32 @@ using std::runtime_error::runtime_error;
 /// @throw Timeout
 On send timeout exception
 void Send1(
-std::uint8_t* buffer,
-std::uint8_t bufferLength) noexcept(false) // Compliant - All and only
+    std::uint8_t* buffer,
+    std::uint8_t bufferLength) noexcept(false) // Compliant - All and only
 // those checked exceptions
 // that can be thrown are
 // specified
 {
 // ...
-throw CommunicationError();
+    throw CommunicationError();
 // ...
-throw BusError();
+    throw BusError();
 // ...
-throw Timeout("Timeout reached");
+    throw Timeout("Timeout reached");
 // ...
 }
 /// @throw CommunicationError Communication error
 void Send2(
-std::uint8_t* buffer,
-std::uint8_t bufferLength) noexcept(false) // Non-compliant - checked
+    std::uint8_t* buffer,
+    std::uint8_t bufferLength) noexcept(false) // Non-compliant - checked
 // exceptions that can be
 // thrown are missing from
 // specification
 {
 // ...
-throw CommunicationError();
+    throw CommunicationError();
 // ...
-throw Timeout("Timeout reached");
+    throw Timeout("Timeout reached");
 // ...
 }
 class MemoryPartitioningError : std::exception
@@ -78,14 +78,14 @@ On send timeout exception
 /// @throw MemoryPartitioningError Memory partitioning error prevents message
 /// from being sent.
 void Send3(
-std::uint8_t* buffer,
-std::uint8_t bufferLength) noexcept(false) // Non-compliant - additional
+    std::uint8_t* buffer,
+    std::uint8_t bufferLength) noexcept(false) // Non-compliant - additional
 // checked exceptions are
 // specified
 {
 // ...
-throw CommunicationError();
+    throw CommunicationError();
 // ...
-throw Timeout("Timeout reached");
+    throw Timeout("Timeout reached");
 // ...
 }

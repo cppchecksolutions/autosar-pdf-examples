@@ -16,35 +16,35 @@
 // Compliant: passing cheap-to-copy parameter by value
 int32_t Increment(int32_t i)
 {
-return i + 1;
+    return i + 1;
 }
 
 
 // Compliant: passing expensive to copy parameter by reference to const
 int32_t Sum(const std::vector<int32_t> &v)
 {
-return std::accumulate(v.begin(), v.end(), 0);
+    return std::accumulate(v.begin(), v.end(), 0);
 }
 
 
 // Compliant: passing in-out parameter by reference
 void Decrement(int32_t &i)
 {
---i;
+    --i;
 }
 
 
 // Compliant: returning out parameter by value
 std::string GetGreeting()
 {
-return "Hello";
+    return "Hello";
 }
 
 
 struct A
 {
-std::string text;
-std::array<std::string, 1000> arr;
+    std::string text;
+    std::array<std::string, 1000> arr;
 };
 
 
@@ -56,16 +56,16 @@ std::array<std::string, 1000> arr;
 
 // intentional, violation of A8-4-8 needs to be explained
 void InitArray(std::array<std::string, 1000> &arr,
-const std::string &text)
+               const std::string &text)
 {
-std::for_each(arr.begin(), arr.end(), [&text] (std::string &s) {
-s = text;
-});
+    std::for_each(arr.begin(), arr.end(), [&text] (std::string &s) {
+        s = text;
+    });
 }
 
 
 // Compliant: passing in-out parameter by reference
 void PopulateA(A &a)
 {
-InitArray(a.arr, a.text);
+    InitArray(a.arr, a.text);
 }

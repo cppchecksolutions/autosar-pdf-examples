@@ -7,11 +7,11 @@ class A
 {
 public:
 // ...
-A& operator=(const A&) & // Compliant
-{
+    A& operator=(const A&) & // Compliant
+    {
 // ...
-return *this;
-}
+        return *this;
+    }
 };
 
 
@@ -19,17 +19,17 @@ class B
 {
 public:
 // ...
-const B& operator=(const B&) &
+    const B& operator=(const B&) &
 
 
-{
+    {
 
 
 // ...
-return *this;
+        return *this;
 
 
-}
+    }
 
 
 // Non-compliant - violating consistency
@@ -42,20 +42,20 @@ class C
 {
 public:
 // ...
-C operator=(const C&) &
+    C operator=(const C&) &
 
 
 // Non-compliant
 
 
-{
+    {
 
 
 // ...
-return *this;
+        return *this;
 
 
-}
+    }
 
 
 };
@@ -65,11 +65,11 @@ class D
 {
 public:
 // ...
-D* operator=(const D&) &
-{
+    D* operator=(const D&) &
+    {
 // ...
-return this;
-}
+        return this;
+    }
 };
 
 // Non-compliant

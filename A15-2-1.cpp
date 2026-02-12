@@ -8,42 +8,41 @@
 class A
 {
 public:
-A() noexcept : x(0)
-{
+    A() noexcept : x(0)
+    {
 // ...
-}
-explicit A(std::int32_t n) : x(n)
+    }
+    explicit A(std::int32_t n) : x(n)
 
 
 
-{
+    {
 
 
 // ...
-throw std::runtime_error("Unexpected error");
+        throw std::runtime_error("Unexpected error");
 
 
-}
-A(std::int32_t i, std::int32_t j) noexcept : x(i + j)
-{
-try
-{
+    }
+    A(std::int32_t i, std::int32_t j) noexcept : x(i + j)
+    {
+        try
+        {
 // ...
-throw std::runtime_error("Error");
+            throw std::runtime_error("Error");
 // ...
-}
+        }
 
 
-catch (std::exception& e)
-{
-}
+        catch (std::exception& e)
+        {}
 
 
-}
+    }
 
 
 private:
-std::int32_t x;
+    std::int32_t x;
 
 
 };
@@ -57,17 +56,17 @@ static A a3(5, 10); // Compliant - constructor of type A is noexcept, it
 // handles exceptions internally
 int main(int, char**)
 {
-try
-{
+    try
+    {
 // program code
-}
-catch (...)
-{
+    }
+    catch (...)
+    {
 // Handle exceptions
-}
+    }
 
 
-return 0;
+    return 0;
 
 
 }

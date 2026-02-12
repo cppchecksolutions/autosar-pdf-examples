@@ -15,9 +15,9 @@
 
 void F1()
 {
-std::string string1;
-std::string string2;
-std::cin >> string1 >> string2;
+    std::string string1;
+    std::string string2;
+    std::cin >> string1 >> string2;
 }
 
 // Compliant - no buffer overflows
@@ -25,11 +25,11 @@ std::cin >> string1 >> string2;
 
 std::list<std::string> F2(const std::string& terminator)
 {
-std::list<std::string> ret;
+    std::list<std::string> ret;
 //read a single word until it is different from the given terminator sequence
-for (std::string s; std::cin >> s && s != terminator; )
-{
-ret.push_back(s);
-}
-return ret;
+    for (std::string s; std::cin >> s && s != terminator;)
+    {
+        ret.push_back(s);
+    }
+    return ret;
 }

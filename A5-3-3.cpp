@@ -9,13 +9,15 @@
 // to an incomplete class type.
 class Bad
 {
-class Impl;
-Impl* pimpl;
+    class Impl;
+    Impl* pimpl;
 
 
 public:
 // ...
-~Bad() { delete pimpl; }
+    ~Bad() {
+        delete pimpl;
+    }
 
 
 // violates A18-5-2
@@ -30,13 +32,13 @@ public:
 // In a header file ...
 class Good
 {
-class Impl;
-Impl* pimpl;
+    class Impl;
+    Impl* pimpl;
 
 
 public:
 // ...
-~Good();
+    ~Good();
 
 
 };
@@ -57,7 +59,7 @@ class Good::Impl
 
 Good::~Good()
 {
-delete pimpl;
+    delete pimpl;
 }
 
 // violates A18-5-2
@@ -76,13 +78,13 @@ delete pimpl;
 #include <memory>
 class Better
 {
-class Impl;
-std::unique_ptr<Impl> pimpl;
+    class Impl;
+    std::unique_ptr<Impl> pimpl;
 
 
 public:
 // ...
-~Better();
+    ~Better();
 
 
 };

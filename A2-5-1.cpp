@@ -11,16 +11,15 @@ void Fn1()
 
 
 
-std::cout << "Enter date ??/??/??";
+    std::cout << "Enter date ??/??/??"; // Non-compliant, ??/??/?? becomes \\??
+// after trigraph translation
+
 
 
 }
 void Fn2()
 {
-std::cout << "Enter date dd/mm/yy";
+    std::cout << "Enter date dd/mm/yy"; // Compliant
 }
 
-// Non-compliant, ??/??/?? becomes \\??
-// after trigraph translation
 
-// Compliant

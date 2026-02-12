@@ -11,20 +11,20 @@
 
 int main()
 {
-std::random_device rd;
-std::default_random_engine eng{rd()}; //compliant
-std::uniform_int_distribution<int> ud{0, 100};
-int r1 = ud(eng);
-std::cout << "Random value using std::random_device: " << r1 << std::endl;
+    std::random_device rd;
+    std::default_random_engine eng{rd()}; //compliant
+    std::uniform_int_distribution<int> ud{0, 100};
+    int r1 = ud(eng);
+    std::cout << "Random value using std::random_device: " << r1 << std::endl;
 
 
-std::default_random_engine eng2{}; //non-compliant
-std::uniform_int_distribution<int> ud2{0, 100};
-int r2 = ud2(eng);
-std::cout << "Random value using std::random_device: " << r2 << std::endl;
+    std::default_random_engine eng2{}; //non-compliant
+    std::uniform_int_distribution<int> ud2{0, 100};
+    int r2 = ud2(eng);
+    std::cout << "Random value using std::random_device: " << r2 << std::endl;
 
 
-return 0;
+    return 0;
 
 
 }

@@ -6,24 +6,26 @@
 class A
 {
 public:
-explicit A(double d) : d(d) {}
-explicit operator double() const { return d; } // Compliant
+    explicit A(double d) : d(d) {}
+    explicit operator double() const {
+        return d;
+    }                                          // Compliant
 private:
-double d;
+    double d;
 };
 
 
 int main(void)
 {
-A a{3.1415926535897932384626433832795028841971693993751058209749445923078};
+    A a{3.1415926535897932384626433832795028841971693993751058209749445923078};
 
 
-double tmp1{a};
+    double tmp1{a};
 // float tmp2{a}; //compilation error instead of warning, prevents from data
 // precision loss
 
 
-return 0;
+    return 0;
 
 
 }

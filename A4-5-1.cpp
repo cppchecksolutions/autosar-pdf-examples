@@ -6,28 +6,25 @@
 #include <cstdint>
 enum Colour : std::uint8_t
 {
-Red,
-Green,
-Blue,
-ColoursCount
+    Red,
+    Green,
+    Blue,
+    ColoursCount
 };
 void F1() noexcept(false)
 {
-Colour colour = Red;
-if (colour == Green) // Compliant
-{
-}
+    Colour colour = Red;
+    if (colour == Green) // Compliant
+    {}
 
 
-if (colour == (Red + Blue))
-{
-}
+    if (colour == (Red + Blue))
+    {}
 
 // Non-compliant
 
-if (colour < ColoursCount)
-{
-}
+    if (colour < ColoursCount)
+    {}
 
 // Compliant
 
@@ -39,22 +36,20 @@ if (colour < ColoursCount)
 }
 enum class Car : std::uint8_t
 {
-Model1,
-Model2,
-Model3,
-ModelsCount
+    Model1,
+    Model2,
+    Model3,
+    ModelsCount
 };
 void F2() noexcept(false)
 {
-Car car = Car::Model1;
-if (car != Car::Model2) // Compliant
-{
-}
+    Car car = Car::Model1;
+    if (car != Car::Model2) // Compliant
+    {}
 
 
-if (car == Car::Model3)
-{
-}
+    if (car == Car::Model3)
+    {}
 
 // Compliant
 
@@ -62,36 +57,34 @@ if (car == Car::Model3)
 // if (car == (Car::Model1 + Car::Model2)) // Non-compliant // operator+ not provided for Car enum class, compilation error
 //{
 //}
-if (car < Car::ModelsCount) // Compliant
-{
-}
+    if (car < Car::ModelsCount) // Compliant
+    {}
 }
 Car operator+(Car lhs, Car rhs)
 {
-return Car::Model3;
+    return Car::Model3;
 }
 void F3() noexcept(false)
 {
-Car car = Car::Model3;
-if (car == (Car::Model1 + Car::Model2))
+    Car car = Car::Model3;
+    if (car == (Car::Model1 + Car::Model2))
 
 
 // Non-compliant - overloaded
 // operator+ provided, no
 // compilation error
 
-{
-}
+    {}
 }
 enum Team : std::uint8_t
 {
-TeamMember1 = 0,
-TeamMember2 = 1,
-TeamMember3 = 2,
-TeamMember4 = 3,
-TeamMembersStart = TeamMember1,
-TeamMembersEnd = TeamMember2,
-TeamMembersCount = 4
+    TeamMember1 = 0,
+    TeamMember2 = 1,
+    TeamMember3 = 2,
+    TeamMember4 = 3,
+    TeamMembersStart = TeamMember1,
+    TeamMembersEnd = TeamMember2,
+    TeamMembersCount = 4
 };
 void F4(const char* teamMember)
 
@@ -106,7 +99,7 @@ void F4(const char* teamMember)
 }
 void F5()
 {
-const char* team[TeamMembersCount]; // Compliant
+    const char* team[TeamMembersCount]; // Compliant
 // ...
-F4(team[TeamMember2]); // Compliant
+    F4(team[TeamMember2]); // Compliant
 }

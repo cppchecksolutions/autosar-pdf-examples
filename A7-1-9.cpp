@@ -8,19 +8,19 @@
 
 enum class DIRECTION
 {
-UP,
-DOWN
+    UP,
+    DOWN
 } dir; //non-compliant
 
 
 class Foo
 {
 public:
-enum class ONE {AA, BB}; //compliant
+    enum class ONE {AA, BB}; //compliant
 
 
-static constexpr enum class TWO {CC, DD} sVar = TWO::CC; // non-compliant
-static constexpr ONE sVar2 = ONE::AA; //compliant
+    static constexpr enum class TWO {CC, DD} sVar = TWO::CC; // non-compliant
+    static constexpr ONE sVar2 = ONE::AA; //compliant
 
 
 };
@@ -28,19 +28,19 @@ static constexpr ONE sVar2 = ONE::AA; //compliant
 
 struct Bar
 {
-std::uint32_t a;
+    std::uint32_t a;
 } barObj; //non-compliant
 
 
 struct Bar2
 {
-std::uint32_t a;
+    std::uint32_t a;
 } bar2Obj, *bar2Ptr; //non-compliant, also with A7-1-7
 
 
 struct Foo2
 {
-std::uint32_t f;
+    std::uint32_t f;
 };
 
 

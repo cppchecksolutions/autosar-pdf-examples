@@ -12,33 +12,33 @@ class A
 class MyException : public std::logic_error
 {
 public:
-using std::logic_error::logic_error;
+    using std::logic_error::logic_error;
 // Implementation
 };
 void F1()
 {
-throw - 1; // Non-compliant - integer literal thrown
+    throw -1; // Non-compliant - integer literal thrown
 }
 void F2()
 {
-throw nullptr; // Non-compliant - null-pointer-constant thrown
+    throw nullptr; // Non-compliant - null-pointer-constant thrown
 }
 void F3()
 {
-throw A(); // Non-compliant - user-defined type that does not inherit from
+    throw A(); // Non-compliant - user-defined type that does not inherit from
 // std::exception thrown
 }
 void F4()
 {
-throw std::logic_error{
-"Logic Error"}; // Compliant - std library exception thrown
+    throw std::logic_error{
+              "Logic Error"}; // Compliant - std library exception thrown
 }
 void F5()
 {
 
 
 
-throw MyException{"Logic Error"};
+    throw MyException{"Logic Error"};
 
 
 // Compliant - user-defined type that
@@ -47,36 +47,36 @@ throw MyException{"Logic Error"};
 }
 void F6()
 {
-throw std::make_shared<std::exception>(
-std::logic_error("Logic Error")); // Non-compliant - shared_ptr does
+    throw std::make_shared<std::exception>(
+              std::logic_error("Logic Error")); // Non-compliant - shared_ptr does
 // not inherit from std::exception
 }
 void F7()
 {
-try
-{
-F6();
-}
+    try
+    {
+        F6();
+    }
 
 
-catch (std::exception& e)
+    catch (std::exception& e)
 
 
-{
+    {
 
 
 // Handle an exception
 
 
-}
-catch (std::shared_ptr<std::exception>& e)
+    }
+    catch (std::shared_ptr<std::exception>& e)
 // std::shared_ptr<std::exception>
 // type will be caught here, but
 // unable to access
 // std::logic_error information
-{
+    {
 // Handle an exception
-}
+    }
 
 
 // An exception of

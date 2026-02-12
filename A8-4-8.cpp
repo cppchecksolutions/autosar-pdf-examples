@@ -16,50 +16,51 @@ void FindAll(const std::vector<int>& inVec, std::vector<int>& outVec);
 
 
 struct B
-{
-};
+{};
 
 
 struct BB
 {
-B GetB() const& { return obj; }
-B&& GetB() && { return std::move(obj); }
+    B GetB() const& {
+        return obj;
+    }
+    B && GetB() && { return std::move(obj); }
 
 
-B obj;
+    B obj;
 
 
 };
 
 
 // Non-compliant: returns a dangling reference
-BB&& MakeBb1()
+BB && MakeBb1()
 {
-return std::move(BB());
+    return std::move(BB());
 }
 
 
 // Compliant: uses compiler copy-ellision
 BB MakeBb2()
 {
-return BB();
+    return BB();
 }
 
 
 int main()
 {
-BB x = MakeBb2();
+    BB x = MakeBb2();
 
 
-auto cpd = x.GetB();
-auto mvd = MakeBb2().GetB();
+    auto cpd = x.GetB();
+    auto mvd = MakeBb2().GetB();
 
 
 // copied value
 // moved value
 
 
-return 0;
+    return 0;
 
 
 }

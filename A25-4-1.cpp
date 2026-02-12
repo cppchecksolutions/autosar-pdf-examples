@@ -14,23 +14,23 @@ int main(void)
 {
 //non-compliant, given predicate does not return false
 //for equal values
-std::set<int, std::greater_equal<int>> s{2, 5, 8};
-auto r = s.equal_range(5);
+    std::set<int, std::greater_equal<int>> s{2, 5, 8};
+    auto r = s.equal_range(5);
 //returns 0
-std::cout << std::distance(r.first, r.second) << std::endl;
+    std::cout << std::distance(r.first, r.second) << std::endl;
 
 
 //compliant, using default std::less<int>
 
 
 
-std::set<int> s2{2, 5, 8};
-auto r2 = s2.equal_range(5);
+    std::set<int> s2{2, 5, 8};
+    auto r2 = s2.equal_range(5);
 //returns 1
-std::cout << std::distance(r2.first, r2.second) << std::endl;
+    std::cout << std::distance(r2.first, r2.second) << std::endl;
 
 
-return 0;
+    return 0;
 
 
 }

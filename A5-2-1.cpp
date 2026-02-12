@@ -6,27 +6,27 @@
 class A
 {
 public:
-virtual void F() noexcept;
+    virtual void F() noexcept;
 };
 class B : public A
 {
 public:
-void F() noexcept override {}
+    void F() noexcept override {}
 };
 void Fn(A* aptr) noexcept
 {
 // ...
-B* bptr = dynamic_cast<B*>(aptr); // Non-compliant
+    B* bptr = dynamic_cast<B*>(aptr); // Non-compliant
 
 
-if (bptr != nullptr)
-{
+    if (bptr != nullptr)
+    {
 // Use B class interface
-}
-else
-{
+    }
+    else
+    {
 // Use A class interface
-}
+    }
 
 
 }

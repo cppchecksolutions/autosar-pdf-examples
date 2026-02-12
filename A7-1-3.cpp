@@ -9,12 +9,12 @@ using IntConstPtr = std::int32_t* const;
 using ConstIntPtr = const std::int32_t*;
 void Fn(const std::uint8_t& input) // Compliant
 {
-std::int32_t value1 = 10;
-std::int32_t value2 = 20;
+    std::int32_t value1 = 10;
+    std::int32_t value2 = 20;
 
 
-const IntPtr ptr1 =
-&value1; // Non-compliant - deduced type is std::int32_t*
+    const IntPtr ptr1 =
+        &value1; // Non-compliant - deduced type is std::int32_t*
 // const, not const std::int32_t*
 
 
@@ -24,8 +24,8 @@ const IntPtr ptr1 =
 // Compilation error, ptr1 is read-only variable
 
 
-IntPtr const ptr2 =
-&value1; // Compliant - deduced type is std::int32_t* const
+    IntPtr const ptr2 =
+        &value1; // Compliant - deduced type is std::int32_t* const
 
 
 // ptr2 = &value2;
@@ -34,7 +34,7 @@ IntPtr const ptr2 =
 // Compilation error, ptr2 is read-only variable
 
 
-IntConstPtr ptr3 = &value1;
+    IntConstPtr ptr3 = &value1;
 
 
 // Compliant - type is std::int32_t* const, no
@@ -47,17 +47,17 @@ IntConstPtr ptr3 = &value1;
 // Compilation error, ptr3 is read-only variable
 
 
-ConstIntPtr ptr4 = &value1;
+    ConstIntPtr ptr4 = &value1;
 
 
 // Compliant - type is const std::int32_t*
 
 
-const ConstIntPtr ptr5 = &value1;
+    const ConstIntPtr ptr5 = &value1;
 
 
-ConstIntPtr const ptr6 =
-&value1; // Compliant - type is const std::int32_t* const
+    ConstIntPtr const ptr6 =
+        &value1; // Compliant - type is const std::int32_t* const
 
 
 // Non-compliant, type is const

@@ -13,12 +13,12 @@
 
 void RemoveDigits_Bad(std::string& s)
 {
-s.erase(std::remove_if(s.begin(),
-s.end(),
-[](char c) {
-return std::isdigit(c);
-}),
-s.cend());
+    s.erase(std::remove_if(s.begin(),
+                           s.end(),
+                           [](char c) {
+        return std::isdigit(c);
+    }),
+            s.cend());
 }
 
 // non-compliant
@@ -26,13 +26,13 @@ s.cend());
 
 void RemoveDigits_Good(std::string& s)
 {
-s.erase(std::remove_if(s.begin(),
-s.end(),
-[](char c) {
-return std::isdigit(
-static_cast<unsigned char>(c));
-}),
-s.cend());
+    s.erase(std::remove_if(s.begin(),
+                           s.end(),
+                           [](char c) {
+        return std::isdigit(
+            static_cast<unsigned char>(c));
+    }),
+            s.cend());
 }
 
 // compliant

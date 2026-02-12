@@ -6,62 +6,62 @@
 #include <cstdint>
 void F1(std::uint8_t choice) noexcept
 {
-switch (choice)
-{
-default:
-break;
-} // Non-compliant, the switch statement is redundant
+    switch (choice)
+    {
+    default:
+        break;
+    } // Non-compliant, the switch statement is redundant
 }
 void F2(std::uint8_t choice) noexcept
 {
-switch (choice)
-{
-case 0:
+    switch (choice)
+    {
+    case 0:
 // ...
-break;
+        break;
 
 
-}
+    }
 
-default:
+    default:
 // ...
-break;
+        break;
 // Non-compliant, only 1 case-clause
 
 
-if (choice == 0)
-{
+        if (choice == 0)
+        {
 // ...
-}
-else
-{
+        }
+        else
+        {
 // ...
-}
+        }
 
 // Compliant, an equivalent if statement
 
 
 // ...
-switch (choice)
-{
-case 0:
+        switch (choice)
+        {
+        case 0:
 // ...
-break;
+            break;
 
 
 
 
-case 1:
+        case 1:
 // ...
-break;
+            break;
 
 
-}
+        }
 
 
-default:
+    default:
 // ...
-break;
+        break;
 // Compliant
 
 }

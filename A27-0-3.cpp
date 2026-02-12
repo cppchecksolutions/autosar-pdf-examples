@@ -11,21 +11,21 @@
 
 int main(void)
 {
-std::fstream f("testfile");
+    std::fstream f("testfile");
 
 
-f << "Output";
-std::string str1;
-f >> str1; // non-compliant
+    f << "Output";
+    std::string str1;
+    f >> str1; // non-compliant
 
 
-f << "More output";
-std::string str2;
-f.seekg(0, std::ios::beg);
-f >> str2; //compliant
+    f << "More output";
+    std::string str2;
+    f.seekg(0, std::ios::beg);
+    f >> str2; //compliant
 
 
-return 0;
+    return 0;
 
 
 }

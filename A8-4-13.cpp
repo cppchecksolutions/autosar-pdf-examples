@@ -10,13 +10,13 @@
 
 
 //compliant, explicit ownership sharing
-void Value(std::shared_ptr<int> v) { }
+void Value(std::shared_ptr<int> v) {}
 
 
 //compliant, replaces the managed object
 void Lv1(std::shared_ptr<int>& v)
 {
-v.reset();
+    v.reset();
 }
 
 
@@ -26,14 +26,14 @@ v.reset();
 //with smart pointers
 void Lv2(std::shared_ptr<int>& v)
 {
-++(*v);
+    ++(*v);
 }
 
 
 //compliant, shared_ptr copied in the called function
 void Clv1(const std::shared_ptr<int>& v)
 {
-Value(v);
+    Value(v);
 }
 
 
@@ -42,7 +42,7 @@ Value(v);
 //shall be passed by const int&
 void Clv2(const std::shared_ptr<int>& v)
 {
-std::cout << *v << std::endl;
+    std::cout << *v << std::endl;
 }
 
 

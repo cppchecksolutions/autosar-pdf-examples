@@ -11,13 +11,13 @@ constexpr std::int32_t value = 0;
 #endif
 void F1() noexcept
 {
-static_assert(value <= 10, "Incorrect value"); // Compliant
+    static_assert(value <= 10, "Incorrect value"); // Compliant
 // ...
 }
-template <typename T>
+template<typename T>
 void F2(T& a)
 {
-static_assert(std::is_copy_constructible<T>::value,
-"f2() function requires copying"); // Compliant
+    static_assert(std::is_copy_constructible<T>::value,
+                  "f2() function requires copying"); // Compliant
 // ...
 }

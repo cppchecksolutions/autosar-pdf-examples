@@ -10,9 +10,9 @@ class A
 };
 void F1()
 {
-const A a1{};
-A a2 = a1;
+    const A a1{};
+    A a2 = a1;
 // Compliant - copy constructor is called
-A a3 = std::move(a1); // Non-compliant - copy constructor is called
+    A a3 = std::move(a1); // Non-compliant - copy constructor is called
 // implicitly instead of move constructor
 }

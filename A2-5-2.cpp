@@ -6,7 +6,7 @@
 class A
 {
 public:
-void F2() {}
+    void F2() {}
 };
 // void fn1(A* a<:10:>) // Non-compliant
 // <%
@@ -14,5 +14,5 @@ void F2() {}
 // %>
 void Fn2(A* a[10]) // Compliant, equivalent to the above
 {
-  a[0]->F2();
+    a[0]->F2();
 }

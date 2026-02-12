@@ -11,13 +11,13 @@
 class A
 {
 public:
-A(std::int32_t x, std::int32_t y) : x(x + 8), y(y) {}
-explicit A(std::int32_t x) : A(x, 0) {}
+    A(std::int32_t x, std::int32_t y) : x(x + 8), y(y) {}
+    explicit A(std::int32_t x) : A(x, 0) {}
 
 
 private:
-std::int32_t x;
-std::int32_t y;
+    std::int32_t x;
+    std::int32_t y;
 
 
 };
@@ -27,8 +27,8 @@ std::int32_t y;
 class B : public A
 {
 public:
-B(std::int32_t x, std::int32_t y) : A(x, y) {}
-explicit B(std::int32_t x) : A(x) {}
+    B(std::int32_t x, std::int32_t y) : A(x, y) {}
+    explicit B(std::int32_t x) : A(x) {}
 };
 
 
@@ -36,5 +36,5 @@ explicit B(std::int32_t x) : A(x) {}
 class C : public A
 {
 public:
-using A::A;
+    using A::A;
 };

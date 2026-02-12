@@ -10,112 +10,114 @@
 class A
 {
 public:
-A& operator=(const A& oth)
-{
-if(&oth == this)
-{
-return *this;
-}
-x = oth.x;
-return *this;
-}
+    A& operator=(const A& oth)
+    {
+        if (&oth == this)
+        {
+            return *this;
+        }
+        x = oth.x;
+        return *this;
+    }
 
 // Compliant
 
 
 private:
-std::int32_t x;
+    std::int32_t x;
 };
 class B
 {
 public:
-~B() { delete ptr; }
+    ~B() {
+        delete ptr;
+    }
 
 
 //compliant
-B& operator=(B&& oth)
-{
+    B& operator=(B&& oth)
+    {
 
 
 
-if(&oth == this)
-{
-return *this;
-}
-ptr = std::move(oth.ptr);
+        if (&oth == this)
+        {
+            return *this;
+        }
+        ptr = std::move(oth.ptr);
 // Compliant - this is not a side-effect, in this
 // case it is essential to leave moved-from object
 // in a valid state, otherwise double deletion will
 // occur.
-return *this;
+        return *this;
 
 
-}
+    }
 
 
 private:
-std::int32_t* ptr;
+    std::int32_t* ptr;
 };
 
 
 class C
 {
 public:
-C& operator=(const C& oth)
-{
-if(&oth == this)
-{
-return *this;
-}
-x = oth.x % 2; // Non-compliant - unrelated side-effect
-return *this;
-}
+    C& operator=(const C& oth)
+    {
+        if (&oth == this)
+        {
+            return *this;
+        }
+        x = oth.x % 2; // Non-compliant - unrelated side-effect
+        return *this;
+    }
 
 
 private:
-std::int32_t x;
+    std::int32_t x;
 };
 
 
 class D
 {
 public:
-explicit D(std::uint32_t a) : a(a), noOfModifications(0) {}
+    explicit D(std::uint32_t a) : a(a), noOfModifications(0) {}
 
 
 
-D& operator=(const D& oth)
-{
-if(&oth == this)
-{
-return *this;
-}
-a = oth.a;
+    D& operator=(const D& oth)
+    {
+        if (&oth == this)
+        {
+            return *this;
+        }
+        a = oth.a;
 //compliant, not copying the debug information about number of
-modifications
-return *this;
-}
+        modifications
+        return *this;
+    }
 
 
-void SetA(std::uint32_t aa)
+    void SetA(std::uint32_t aa)
 
 
 
 
 
-{
-++noOfModifications;
-a = aa;
+    {
+        ++noOfModifications;
+        a = aa;
 
 
-}
-std::uint32_t GetA() const noexcept
-{
-return a;
-}
+    }
+    std::uint32_t GetA() const noexcept
+    {
+        return a;
+    }
 
 
 private:
-std::uint32_t a;
-std::uint64_t noOfModifications;
+    std::uint32_t a;
+    std::uint64_t noOfModifications;
 };

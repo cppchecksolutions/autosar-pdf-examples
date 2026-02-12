@@ -12,13 +12,15 @@ public:
 
 
 
-explicit A(std::uint8_t n) : number(n) {}
-~A() { number = 0U; }
+    explicit A(std::uint8_t n) : number(n) {}
+    ~A() {
+        number = 0U;
+    }
 // Implementation
 
 
 private:
-std::uint8_t number;
+    std::uint8_t number;
 };
 const A& Fn1(const A& ref) noexcept
 
@@ -31,7 +33,7 @@ const A& Fn1(const A& ref) noexcept
 // parameter
 {
 // ...
-return ref;
+    return ref;
 }
 const A& Fn2(A& ref) noexcept // Compliant - non-const reference parameter does
 // not bind to temporary objects, it is allowed
@@ -39,7 +41,7 @@ const A& Fn2(A& ref) noexcept // Compliant - non-const reference parameter does
 // a parameter
 {
 // ...
-return ref;
+    return ref;
 }
 const A* Fn3(const A& ref) noexcept // Non-compliant - the function returns a
 // pointer to const reference parameter
@@ -50,28 +52,28 @@ const A* Fn3(const A& ref) noexcept // Non-compliant - the function returns a
 // parameter
 {
 // ...
-return &ref;
+    return &ref;
 }
-template <typename T>
+template<typename T>
 T& Fn4(T& v) // Compliant - the function will not bind to temporary objects
 {
 // ...
-return v;
+    return v;
 }
 void F() noexcept
 {
-A a{5};
-const A& ref1 = Fn1(a); // fn1 called with an lvalue parameter from an
+    A a{5};
+    const A& ref1 = Fn1(a); // fn1 called with an lvalue parameter from an
 // outer scope, ref1 refers to valid object
-const A& ref2 = Fn2(a); // fn2 called with an lvalue parameter from an
+    const A& ref2 = Fn2(a); // fn2 called with an lvalue parameter from an
 // outer scope, ref2 refers to valid object
-const A* ptr1 = Fn3(a); // fn3 called with an lvalue parameter from an
+    const A* ptr1 = Fn3(a); // fn3 called with an lvalue parameter from an
 
 
 
 
 
-const A& ref3 = Fn4(a);
+    const A& ref3 = Fn4(a);
 
 
 // outer scope, ptr1 refers to valid object
@@ -79,14 +81,14 @@ const A& ref3 = Fn4(a);
 // an outer scope, ref3 refers to valid object
 
 
-const A& ref4 = Fn1(A{10});
+    const A& ref4 = Fn1(A{10});
 
 // fn1 called with an rvalue parameter
 // (temporary), ref3 refers to destroyed object
 // A const& ref5 = fn2(A{10}); // Compilation
 // error - invalid initialization of non-const
 // reference
-const A* ptr2 = Fn3(A{15}); // fn3 called with an rvalue parameter
+    const A* ptr2 = Fn3(A{15}); // fn3 called with an rvalue parameter
 // (temporary), ptr2 refers to destroyted
 // object
 // const A& ref6 = fn4(A{20}); // Compilation error - invalid

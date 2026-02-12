@@ -10,30 +10,30 @@ void LibraryFunc();
 void F1() noexcept
 {
 // ...
-throw std::runtime_error("Error"); // Non-compliant - f1 declared to be
+    throw std::runtime_error("Error"); // Non-compliant - f1 declared to be
 // noexcept, but exits with exception.
 // This leads to std::terminate() call
 }
 void F2() noexcept(true)
 {
-try
-{
+    try
+    {
 // ...
-throw std::runtime_error(
-"Error"); // Compliant - exception will not leave f2
-}
-catch (std::runtime_error& e)
-{
+        throw std::runtime_error(
+                  "Error"); // Compliant - exception will not leave f2
+    }
+    catch (std::runtime_error& e)
+    {
 // Handle runtime error
-}
+    }
 }
 void F3() noexcept(false)
 {
 // ...
-throw std::runtime_error("Error"); // Compliant
+    throw std::runtime_error("Error"); // Compliant
 }
 void F4() noexcept(
-false) // Compliant - no information whether library_func() throws or not
+    false) // Compliant - no information whether library_func() throws or not
 {
-LibraryFunc();
+    LibraryFunc();
 }

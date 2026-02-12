@@ -6,43 +6,43 @@
 #include <cstdint>
 namespace
 {
-constexpr std::int32_t xlimit = 20;
-constexpr std::int32_t ylimit = 15;
-constexpr float zlimit = 2.5F;
-constexpr std::int32_t ilimit = 100;
+    constexpr std::int32_t xlimit = 20;
+    constexpr std::int32_t ylimit = 15;
+    constexpr float zlimit = 2.5F;
+    constexpr std::int32_t ilimit = 100;
 }
 void Fn() noexcept
 {
-std::int32_t y = 0;
+    std::int32_t y = 0;
 
 
-for (std::int32_t x = 0; x < xlimit && y < ylimit;
-x++, y++) // Non-compliant, two loop-counters
-{
+    for (std::int32_t x = 0; x < xlimit && y < ylimit;
+         x++, y++) // Non-compliant, two loop-counters
+    {
 // ...
-}
+    }
 
 
-for (float z = 0.0F; z != zlimit;
-z += 0.1F) // Non-compliant, float with !=
-{
+    for (float z = 0.0F; z != zlimit;
+         z += 0.1F) // Non-compliant, float with !=
+    {
 // ...
-}
+    }
 
 
-for (float z = 0.0F; z < zlimit; z += 0.1F)
-{
+    for (float z = 0.0F; z < zlimit; z += 0.1F)
+    {
 // ...
-}
+    }
 
 
 // Non-compliant, float with <
 
 
-for (std::int32_t i = 0; i < ilimit; ++i)
-{
+    for (std::int32_t i = 0; i < ilimit; ++i)
+    {
 // ...
-}
+    }
 
 
 // Compliant

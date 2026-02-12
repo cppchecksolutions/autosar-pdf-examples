@@ -10,14 +10,14 @@
 
 void Foo()
 {
-uint32_t *i = new uint32_t{5};
-std::shared_ptr<uint32_t> p1(i);
-std::shared_ptr<uint32_t> p2(i); // non-compliant
+    uint32_t *i = new uint32_t{5};
+    std::shared_ptr<uint32_t> p1(i);
+    std::shared_ptr<uint32_t> p2(i); // non-compliant
 }
 
 
 void Bar()
 {
-std::shared_ptr<uint32_t> p1 = std::make_shared<uint32_t>(5);
-std::shared_ptr<uint32_t> p2(p1); //compliant
+    std::shared_ptr<uint32_t> p1 = std::make_shared<uint32_t>(5);
+    std::shared_ptr<uint32_t> p2(p1); //compliant
 }

@@ -9,40 +9,40 @@
 extern std::uint32_t F1();
 void FVeryBad() noexcept(false)
 {
-std::logic_error* e = new std::logic_error("Logic Error 1");
+    std::logic_error* e = new std::logic_error("Logic Error 1");
 // ...
-std::uint32_t i = F1();
+    std::uint32_t i = F1();
 
 
-if (i < 10)
-{
-throw(*e);
+    if (i < 10)
+    {
+        throw(*e);
 
 
 // Non-compliant - fVeryBad() is not able to clean-up
 // allocated memory
 
-}
+    }
 
 
 // ...
-delete e;
+    delete e;
 }
 void FBad() noexcept(false)
 {
-std::int32_t* x = new std::int32_t(0);
+    std::int32_t* x = new std::int32_t(0);
 // ...
-std::uint32_t i = F1();
+    std::uint32_t i = F1();
 
 
-if (i < 10)
+    if (i < 10)
 
 
 
 
 
-{
-throw std::logic_error("Logic Error 2");
+    {
+        throw std::logic_error("Logic Error 2");
 
 
 // Non-compliant - exits from
@@ -50,12 +50,12 @@ throw std::logic_error("Logic Error 2");
 // allocated resources and
 // causes a memory leak
 
-}
+    }
 
 
-else if (i < 20)
-{
-throw std::runtime_error("Runtime Error 3");
+    else if (i < 20)
+    {
+        throw std::runtime_error("Runtime Error 3");
 
 
 // Non-compliant - exits
@@ -64,46 +64,46 @@ throw std::runtime_error("Runtime Error 3");
 // resources and causes a
 // memory leak
 
-}
+    }
 
 
 // ...
-delete x;
+    delete x;
 
 // Deallocates claimed resource only in the end of fBad() scope
 }
 void FGood() noexcept(false)
 {
-std::int32_t* y = new std::int32_t(0);
+    std::int32_t* y = new std::int32_t(0);
 // ...
-std::uint32_t i = F1();
+    std::uint32_t i = F1();
 
 
-if (i < 10)
-{
-delete y; // Deletes allocated resource before throwing an exception
-throw std::logic_error("Logic Error 4"); // Compliant - deleting y
+    if (i < 10)
+    {
+        delete y; // Deletes allocated resource before throwing an exception
+        throw std::logic_error("Logic Error 4"); // Compliant - deleting y
 // variable before exception
 // leaves the fGood() scope
-}
+    }
 
 
-else if (i < 20)
-{
-delete y; // Deletes allocated resource before throwing an exception
-throw std::runtime_error("Runtime Error 5"); // Compliant - deleting y
+    else if (i < 20)
+    {
+        delete y; // Deletes allocated resource before throwing an exception
+        throw std::runtime_error("Runtime Error 5"); // Compliant - deleting y
 // variable before
 // exception leaves the
 // fGood() scope
-}
+    }
 
 
-else if (i < 30)
-{
-delete y; // Deletes allocated resource before throwing an exception
+    else if (i < 30)
+    {
+        delete y; // Deletes allocated resource before throwing an exception
 // again, difficult to maintain
-throw std::invalid_argument(
-"Invalid Argument 1"); // Compliant - deleting
+        throw std::invalid_argument(
+                  "Invalid Argument 1"); // Compliant - deleting
 // y variable before
 // exception leaves the
 // fGood() scope
@@ -112,25 +112,25 @@ throw std::invalid_argument(
 
 
 
-}
+    }
 
 
 // ...
-delete y;
+    delete y;
 
 // Deallocates claimed resource also in the end of fGood() scope
 
 }
 void FBest() noexcept(false)
 {
-std::unique_ptr<std::int32_t> z = std::make_unique<std::int32_t>(0);
+    std::unique_ptr<std::int32_t> z = std::make_unique<std::int32_t>(0);
 // ...
-std::uint32_t i = F1();
+    std::uint32_t i = F1();
 
 
-if (i < 10)
-{
-throw std::logic_error("Logic Error 6");
+    if (i < 10)
+    {
+        throw std::logic_error("Logic Error 6");
 
 
 // automatic variables, unique_ptrs, too
@@ -140,12 +140,12 @@ throw std::logic_error("Logic Error 6");
 // fBest() scope causes
 // deallocation of all
 
-}
+    }
 
 
-else if (i < 20)
-{
-throw std::runtime_error("Runtime Error 3");
+    else if (i < 20)
+    {
+        throw std::runtime_error("Runtime Error 3");
 
 
 // Compliant - leaving the
@@ -154,17 +154,17 @@ throw std::runtime_error("Runtime Error 3");
 // automatic variables,
 // unique_ptrs, too
 
-}
+    }
 
 
-else if (i < 30)
-{
-throw std::invalid_argument(
-"Invalid Argument 2"); // Compliant - leaving the fBest() scope
+    else if (i < 30)
+    {
+        throw std::invalid_argument(
+                  "Invalid Argument 2"); // Compliant - leaving the fBest() scope
 // causes deallocation of all automatic
 // variables, unique_ptrs,
 // too
-}
+    }
 
 
 // ...
@@ -173,12 +173,12 @@ throw std::invalid_argument(
 class CRaii // Simple class that follows RAII pattern
 {
 public:
-CRaii(std::int32_t* pointer) noexcept : x(pointer) {}
-~CRaii()
-{
-delete x;
-x = nullptr;
-}
+    CRaii(std::int32_t* pointer) noexcept : x(pointer) {}
+    ~CRaii()
+    {
+        delete x;
+        x = nullptr;
+    }
 
 
 private:
@@ -187,18 +187,18 @@ private:
 
 
 
-std::int32_t* x;
+    std::int32_t* x;
 };
 void FBest2() noexcept(false)
 {
-CRaii a1(new std::int32_t(10));
+    CRaii a1(new std::int32_t(10));
 // ...
-std::uint32_t i = F1();
+    std::uint32_t i = F1();
 
 
-if (i < 10)
-{
-throw std::logic_error("Logic Error 7");
+    if (i < 10)
+    {
+        throw std::logic_error("Logic Error 7");
 
 
 // Compliant - leaving the
@@ -206,10 +206,10 @@ throw std::logic_error("Logic Error 7");
 // variable deallocation
 // automatically
 
-}
-else if (i < 20)
-{
-throw std::runtime_error("Runtime Error 4");
+    }
+    else if (i < 20)
+    {
+        throw std::runtime_error("Runtime Error 4");
 
 
 // Compliant - leaving the
@@ -218,14 +218,14 @@ throw std::runtime_error("Runtime Error 4");
 // deallocation
 // automatically
 
-}
-else if (i < 30)
-{
-throw std::invalid_argument(
-"Invalid Argument 3"); // Compliant - leaving the fBest2() scope
+    }
+    else if (i < 30)
+    {
+        throw std::invalid_argument(
+                  "Invalid Argument 3"); // Compliant - leaving the fBest2() scope
 // causes a1 variable deallocation
 // automatically
-}
+    }
 
 
 // ...

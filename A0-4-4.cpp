@@ -12,7 +12,7 @@
 float Foo(float val)
 {
 //non-compliant, domain error for negative values
-return std::sqrt(val);
+    return std::sqrt(val);
 }
 
 
@@ -21,13 +21,13 @@ float Bar(float val)
 //non-compliant
 //domain error for val < 0
 //pole error for val==0
-return std::log(val);
+    return std::log(val);
 }
 
 
 // \return true, if a range error occurred
 bool DetectRangeErr()
 {
-return ((math_errhandling & MATH_ERREXCEPT) &&
-(fetestexcept(FE_INEXACT | FE_OVERFLOW | FE_UNDERFLOW) != 0));
+    return ((math_errhandling & MATH_ERREXCEPT) &&
+            (fetestexcept(FE_INEXACT | FE_OVERFLOW | FE_UNDERFLOW) != 0));
 }

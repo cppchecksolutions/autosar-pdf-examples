@@ -6,36 +6,36 @@
 #include <cstdint>
 void Fn1()
 {
-std::int16_t x = 0;
-auto f1 = [&x]() {
+    std::int16_t x = 0;
+    auto f1 = [&x]() {
 
 
-auto f2 = []() {};
-f2();
-
-// Non-compliant
-
-auto f4 = []() {};
-f4();
+        auto f2 = []() {};
+        f2();
 
 // Non-compliant
 
-
-
-
-
-
-};
+        auto f4 = []() {};
+        f4();
 
 // Non-compliant
 
 
-f1();
+
+
+
+
+    };
+
+// Non-compliant
+
+
+    f1();
 }
 void Fn2()
 {
-auto f5 = []() {
+    auto f5 = []() {
 // Implementation
-}; // Compliant
-f5();
+    }; // Compliant
+    f5();
 }
