@@ -12,20 +12,16 @@ std::int32_t Fn2(std::int32_t x)
 {
     std::int32_t i = (x >= 0 ? x : 0); // Compliant
 
-
     std::int32_t j =
-        x + (i == 0 ? (x >= 0 ? x : -x) : i);
+        x + (i == 0 ? (x >= 0 ? x : -x) : i);  // Non-compliant - nested
+                                               // conditional operator
+                                               // and used as a
+                                               // sub-expression
+
 
 
     return (
         i > 0
-? (j > 0 ? i + j : i)
-: (j > 0 ? j : 0)); // Non-compliant - nested conditional operator
-
-
-// Non-compliant - nested
-// conditional operator
-// and used as a
-// sub-expression
-
+            ? (j > 0 ? i + j : i)
+            : (j > 0 ? j : 0)); // Non-compliant - nested conditional operator
 }
