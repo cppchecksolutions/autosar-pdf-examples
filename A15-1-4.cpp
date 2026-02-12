@@ -13,21 +13,16 @@ void FVeryBad() noexcept(false)
 // ...
     std::uint32_t i = F1();
 
-
     if (i < 10)
     {
-        throw(*e);
-
-
-// Non-compliant - fVeryBad() is not able to clean-up
+        throw(*e);  // Non-compliant - fVeryBad() is not able to clean-up
 // allocated memory
-
     }
-
 
 // ...
     delete e;
 }
+
 void FBad() noexcept(false)
 {
     std::int32_t* x = new std::int32_t(0);
@@ -36,16 +31,8 @@ void FBad() noexcept(false)
 
 
     if (i < 10)
-
-
-
-
-
     {
-        throw std::logic_error("Logic Error 2");
-
-
-// Non-compliant - exits from
+        throw std::logic_error("Logic Error 2");   // Non-compliant - exits from
 // fBad() without cleaning-up
 // allocated resources and
 // causes a memory leak
@@ -55,10 +42,7 @@ void FBad() noexcept(false)
 
     else if (i < 20)
     {
-        throw std::runtime_error("Runtime Error 3");
-
-
-// Non-compliant - exits
+        throw std::runtime_error("Runtime Error 3");  // Non-compliant - exits
 // from fBad() without
 // cleaning-up allocated
 // resources and causes a
@@ -72,12 +56,12 @@ void FBad() noexcept(false)
 
 // Deallocates claimed resource only in the end of fBad() scope
 }
+
 void FGood() noexcept(false)
 {
     std::int32_t* y = new std::int32_t(0);
 // ...
     std::uint32_t i = F1();
-
 
     if (i < 10)
     {

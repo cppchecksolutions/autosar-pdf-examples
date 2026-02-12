@@ -43,9 +43,7 @@ void Fn()
     }
 
 
-    catch (
-        std::runtime_error
-        e) // Non-compliant - derived types will be caught as the base type
+    catch (std::runtime_error e) // Non-compliant - derived types will be caught as the base type
     {
         std::cout
             << e.what()

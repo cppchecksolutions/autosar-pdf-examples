@@ -20,13 +20,12 @@ private:
 class B
 {
 public:
-    B(std::int32_t number) : x(number) {}
+    B(std::int32_t number) : x(number) {}  // Non-compliant
     B(B const&) = default;
     B(B&&) = default;
     B& operator=(B const&) = default;
     B& operator=(B&&) = default;
 
-// Non-compliant
 
 
 private:

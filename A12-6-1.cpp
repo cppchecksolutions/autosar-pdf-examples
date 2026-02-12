@@ -20,14 +20,13 @@ private:
 class B
 {
 public:
-    B(std::int32_t n, std::string s)
+    B(std::int32_t n, std::string s) // Non-compliant - no member initializers
     {
         number = n;
         str = s;
     }
 // Implementation
 
-// Non-compliant - no member initializers
 
 
 private:

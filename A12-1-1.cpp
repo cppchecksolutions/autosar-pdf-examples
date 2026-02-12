@@ -8,15 +8,16 @@ class Base
 {
 // Implementation
 };
+
 class VirtualBase
 {};
+
 class A : public virtual VirtualBase, public Base
 {
 public:
     A() : VirtualBase{}, Base{}, i{0}, j{0} // Compliant
     {}
-    A(A const& oth)
-        : Base{}, j{0} // Non-compliant - VirtualBase base class and member
+    A(A const& oth) : Base{}, j{0} // Non-compliant - VirtualBase base class and member
 // i not initialized
     {}
 

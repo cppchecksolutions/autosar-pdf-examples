@@ -9,8 +9,7 @@
 void Fn() noexcept
 {
     const std::uint8_t size = 10;
-    std::int32_t a1[size];
-// Non-compliant
+    std::int32_t a1[size]; // Non-compliant
     std::array<std::int32_t, size> a2; // Compliant
 // ...
     std::sort(a1, a1 + size);

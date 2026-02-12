@@ -25,11 +25,10 @@ private:
 
 void Fn() noexcept
 {
-    std::vector<std::uint8_t> v1;
-    std::vector<bool> v2;
-    std::vector<BoolWrapper> v3{true, false, true, false};
+    std::vector<std::uint8_t> v1;  // Compliant
+    std::vector<bool> v2;          // Non-compliant
+    std::vector<BoolWrapper> v3{true, false, true, false};  // Compliant
 }
 
-// Compliant
-// Non-compliant
-// Compliant
+
+

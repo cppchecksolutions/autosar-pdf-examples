@@ -14,7 +14,6 @@ void Fn(std::int16_t i)
     A& a2 = a1;
     A* a3 = new A;
 
-
     if (i < 10)
     {
         throw a1;
@@ -55,12 +54,7 @@ void Fn(std::int16_t i)
 
     else
     {
-        throw new A;
-
-
-// Non-compliant - pointer type thrown
-
-
+        throw new A;  // Non-compliant - pointer type thrown
     }
 
 

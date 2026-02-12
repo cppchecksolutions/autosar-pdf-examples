@@ -19,22 +19,13 @@ class B
 {
 public:
 // ...
-    const B& operator=(const B&) &
-
-
-    {
-
-
-// ...
-        return *this;
-
-
-    }
-
-
-// Non-compliant - violating consistency
+    const B& operator=(const B&) &    // Non-compliant - violating consistency
 // with standard types
 
+    {
+// ...
+        return *this;
+    }
 };
 
 
@@ -42,22 +33,11 @@ class C
 {
 public:
 // ...
-    C operator=(const C&) &
-
-
-// Non-compliant
-
-
+    C operator=(const C&) &   // Non-compliant
     {
-
-
 // ...
         return *this;
-
-
     }
-
-
 };
 
 
@@ -65,11 +45,11 @@ class D
 {
 public:
 // ...
-    D* operator=(const D&) &
+    D* operator=(const D&) &  // Non-compliant
     {
 // ...
         return this;
     }
 };
 
-// Non-compliant
+

@@ -12,9 +12,9 @@ public:
     explicit A(std::int32_t number) : x(number) {}
 // Implementation
     std::int32_t&
-    GetX() noexcept // Non-compliant - x is a resource owned by the A class
+    GetX() noexcept
     {
-        return x;
+        return x; // Non-compliant - x is a resource owned by the A class
     }
 
 

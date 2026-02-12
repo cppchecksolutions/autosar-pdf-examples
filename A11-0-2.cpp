@@ -20,8 +20,8 @@ struct C // Compliant
     std::int32_t y = 0;
     std::uint8_t z = 0U;
 };
-struct D // Non-compliant
-{
+struct D
+{ // Non-compliant
 public:
     std::int32_t x;
 
@@ -33,8 +33,8 @@ protected:
 private:
     std::int32_t z;
 };
-struct E // Non-compliant
-{
+struct E
+{ // Non-compliant
 public:
     std::int32_t x;
     void Fn() noexcept {}
@@ -43,7 +43,6 @@ public:
 private:
     void F1() noexcept(false) {}
 };
-struct F : public D
-{};
+struct F : public D {}; // Non-compliant
 
-// Non-compliant
+
